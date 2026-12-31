@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-bl_info = dict(name="BMOS • Blender Pilot", author="BMOS", version=(0,2,0),
+bl_info = dict(name="BMOS • Blender Pilot", author="BMOS", version=(0,3,0),
                blender=(4,3,0), category="3D View", location="3D View • Ctrl Alt Space")
 import sys
 
@@ -41,6 +41,9 @@ def ai_request(cfg, text, key):
     system=('将圈选区域的编辑要求归类，仅返回一个英文词。up 沿世界Z轴向上一步，down 向下一步，'
             'again 重复上次，half 上次位移减半，reset 恢复圈选初始位置。'
             '其他任务、问题、否定、歧义、指定距离或组合操作一律 unknown。')
+    if cfg.get('choices'):
+        system=('仅输出JSON数组 [动作ID,数字]。可选 '+cfg['choices']+
+                '。subsurf 指视口细分等级，其他为创建。须有明确数字。拒绝否定、疑问、组合或不符的请求，返回 []。')
     payload=dict(model=model,stream=False,messages=[dict(role='system',content=system),
                  dict(role='user',content=text or '往上抬一步')])
     try:
@@ -195,6 +198,127 @@ aliases={word:op for op,words in {
     'again':'再来一次 再来 again','half':'减半 退回一半 刚才增加的幅度减半 half',
     'reset':'恢复 恢复最初状态 还原 reset'}.items() for word in words.split()}
 
+# Local operator index follows Muse's idname/label schema, resolved against installed RNA.
+from functools import lru_cache
+
+shapes={
+    'cube':('立方体|方块|正方体','size','边长'),
+    'plane':('平面','size','边长'),
+    'uv_sphere':('uv球体|uv球|球体|球','radius','半径'),
+    'ico_sphere':('棱角球|二十面球','radius','半径'),
+    'cylinder':('圆柱体|圆柱','radius','半径'),
+    'cone':('圆锥体|圆锥','radius1','半径'),
+    'circle':('圆环线|圆形','radius','半径'),
+}
+native={k:'mesh.primitive_'+k+'_add' for k in shapes}
+native['subsurf']='object.modifier_add'
+digits=str.maketrans('零一二两三四五六七八九','01223456789')
+
+@lru_cache(maxsize=1)
+def index():
+    rows=[]
+    for cat in dir(bpy.ops):
+        if cat=='bmos': continue
+        group=getattr(bpy.ops,cat)
+        for name in dir(group):
+            try:
+                rna=getattr(group,name).get_rna_type()
+                rows.append((cat+'.'+name,rna.name))
+            except (AttributeError,RuntimeError): pass
+    return rows
+
+def lookup(text):
+    q=text.strip().lower().replace(' ','_')
+    if not q: return []
+    intent=[k for k,(names,_,_) in shapes.items() if q==k or q in names.split('|')]
+    if q in ('细分','表面细分','细分曲面','subsurf'): intent.append('subsurf')
+    matches=[]
+    for ident,label in index():
+        if ident in [native[k] for k in intent] or q in ident or q in label.lower().replace(' ','_'):
+            matches.append(dict(idname=ident,label=label))
+            if len(matches)==4: break
+    for k in intent:
+        for row in matches:
+            if row['idname']==native[k]: row['cmd']=k
+    return matches
+
+@lru_cache(maxsize=256)
+def parse_native(s,scale_length=1.0):
+    s=s.translate(digits)
+    m=re.fullmatch(r'(?:请|帮我|请帮我)?(?:给|为)?(?:这个|当前|选中|选中的)?(?:模型|物体|对象|它)?(?:添加|加上|加|设置|设为|使用|做)?(?:1个)?(?:(\d+)级(?:的)?(?:表面细分|细分曲面|细分)|(?:表面细分|细分曲面|细分)(?:改为|设为|到)?(\d+)级)',s)
+    if m: return 'subsurf',int(m[1] or m[2])
+    for k,(names,prop,unit) in shapes.items():
+        m=re.fullmatch(r'(?:请|帮我|请帮我)?(?:创建|新建|添加|生成|放置|做)(?:1个|个)?(?:'+unit+r'(?:为)?(\d+(?:\.\d+)?)(米|m|cm|厘米|mm|毫米)?(?:的)?)?(?:'+names+r')',s)
+        if m:
+            value=float(m[1]) if m[1] else (2 if prop=='size' else 1)
+            scale={'厘米':.01,'cm':.01,'毫米':.001,'mm':.001}.get(m[2],1)
+            return k,value*scale/(scale_length if m[2] else 1)
+    return None
+
+def context_key(c):
+    o=c.active_object
+    return (c.scene.as_pointer(),c.mode,o.as_pointer() if o else None,
+            tuple(c.scene.cursor.location),tuple(sorted(x.as_pointer() for x in c.selected_objects)))
+
+def apply_native(c,cmd,value):
+    check(c.mode=='OBJECT','请切到物体模式')
+    check(cmd in native and type(value) in (float,int) and math.isfinite(value),'参数无效')
+    if cmd=='subsurf':
+        o=c.active_object
+        check(o and o.type=='MESH' and o.select_get() and o.is_editable,'请选中可编辑网格')
+        check(value in (1,2,3,4),'细分仅支持 1–4 级')
+        mods=[m for m in o.modifiers if m.type=='SUBSURF']
+        check(len(mods)<=1,'存在多个细分修改器，无法确定目标')
+        check(not any(m.show_viewport and m.type!='SUBSURF' for m in o.modifiers),'请先关闭其他视口修改器')
+        check(max(len(o.data.loops),len(o.data.vertices))*4**(int(value)-1)<=1500000,'预计细分过密，请降低等级')
+        mod=mods[0] if mods else o.modifiers.new('BMOS Subdivision','SUBSURF')
+        old=mod.levels
+        try:
+            check(mod.show_viewport,'现有细分已隐藏')
+            mod.levels=int(value)
+            check(mod.levels==value,'细分等级回读失败')
+        except Exception:
+            if mods: mod.levels=old
+            else: o.modifiers.remove(mod)
+            raise
+        return '视口细分 · %d 级'%mod.levels
+    check(.00001<=value<=10000,'尺寸超出范围')
+    prop=shapes[cmd][1]
+    op=getattr(bpy.ops.mesh,native[cmd].split('.')[1])
+    check(op.poll() and prop in op.get_rna_type().properties,'当前版本或上下文不支持')
+    old=c.active_object
+    check('FINISHED' in op(**{prop:value,'enter_editmode':False,'location':tuple(c.scene.cursor.location)}),'创建失败')
+    obj=c.active_object
+    check(obj and obj!=old and obj.type=='MESH' and len(obj.data.vertices)>0,'创建结果待核对')
+    return '已创建 · '+obj.name
+
+class BMOS_OT_native(bpy.types.Operator):
+    bl_idname='bmos.native'
+    bl_label='BMOS • 原生指令'
+    bl_options={'UNDO'}
+    cmd:bpy.props.StringProperty()
+    value:bpy.props.FloatProperty()
+    def execute(self,c):
+        try:
+            msg=apply_native(c,self.cmd,self.value)
+            state.pop('patch',None)
+            note(msg)
+            return {'FINISHED'}
+        except Exception as e:
+            note(str(e))
+            return {'CANCELLED'}
+
+def direct(cmd,value):
+    if job: stop_ai()
+    if type(value) not in (int,float) or not (0<value<=10000):
+        note('参数无效')
+        return False
+    return 'FINISHED' in bpy.ops.bmos.native(cmd=cmd,value=value)
+
+def candidates(s):
+    if re.search('细分|subdiv|subsurf',s): return ['subsurf']
+    return [k for k,(names,_,_) in shapes.items() if re.search(names+'|'+k,s)][:3] if re.search('创建|生成|加个|做个|新建|放个|create|add',s) else []
+
 class BMOS_OT_change(bpy.types.Operator):
     bl_idname='bmos.change'
     bl_label='BMOS • 局部位移'
@@ -238,7 +362,11 @@ def start_ai(cfg,text='',key=''):
     if job:
         note('AI 忙，可输入「取消」')
         return
-    if text and not state.get('patch'):
+    opts=candidates(text.lower()) if text else []
+    if opts and re.search(r'厘米|毫米|米|[0-9]\s*(cm|mm|m)\b',text.lower()):
+        note('请用“创建一个半径两米的球”这样的尺寸格式')
+        return
+    if text and not opts and not state.get('patch'):
         note('请先在模型上右键画圈')
         return
     exe=Path(sys.prefix)/('bin/python.exe' if os.name=='nt' else 'bin/python%d.%d'%sys.version_info[:2])
@@ -251,7 +379,9 @@ def start_ai(cfg,text='',key=''):
              stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,
              creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
         job.update(proc=proc,patch=state.get('patch'),area=state.get('area'),deadline=time.monotonic()+35,
-                   cfg=cfg,key=key,text=text)
+                   cfg=cfg,key=key,text=text,opts=opts,context=context_key(bpy.context))
+        if opts:
+            cfg=dict(cfg,choices=','.join(k+':'+(shapes[k][2] if k in shapes else '等级') for k in opts))
         proc.stdin.write(json.dumps([cfg,text,key],ensure_ascii=False).encode('utf8'))
         proc.stdin.close()
         proc.stdin=None
@@ -287,6 +417,13 @@ def collect():
         elif j['patch'] is not state.get('patch') or j['area']!=state.get('area') or not any(
              a.as_pointer()==j['area'] for a in getattr(bpy.context.screen,'areas',())):
             note('目标已改变，忽略旧回复')
+        elif j['context']!=context_key(bpy.context):
+            note('操作对象变化，忽略回复')
+        elif j['opts']:
+            plan=json.loads(data['cmd'])
+            if isinstance(plan,list) and len(plan)==2 and plan[0] in j['opts']:
+                direct(*plan)
+            else: note('指令不明确，未执行')
         elif data['cmd'] in {'up','down','again','half','reset'}:
             run(data['cmd'])
         else: note('暂不支持该操作，模型未改动')
@@ -338,6 +475,9 @@ class BMOS_OT_input(bpy.types.Operator):
         row.prop(self,'prompt',text='')
     def execute(self,c):
         s=re.sub(r'[，。！？\s]','',self.prompt.lower())
+        if any(ch in self.prompt for ch in '?？') or re.search('不要|别给|取消操作|能否|可不可以|能不能|是否|不想',s):
+            note('疑问或否定，没有执行')
+            return {'CANCELLED'}
         if not s: return {'CANCELLED'}
         if s in ('连接ai','设置ai'):
             bpy.ops.bmos.connect('INVOKE_DEFAULT')
@@ -347,7 +487,11 @@ class BMOS_OT_input(bpy.types.Operator):
                 ai.clear()
                 settings_file.unlink(missing_ok=True)
             note('已断开 AI' if s=='断开ai' else '已取消等待')
+        elif s.startswith('查操作'):
+            hits=lookup(s[3:])
+            note(' · '.join(r['idname'] for r in hits) or '未找到操作')
         elif s in aliases: run(aliases[s])
+        elif (plan:=parse_native(s,c.scene.unit_settings.scale_length)): direct(*plan)
         elif s in ('打开工具栏','关闭工具栏'):
             c.space_data.show_region_toolbar=s.startswith('打开')
         elif s in ('开启mcp','关闭mcp'):
@@ -453,10 +597,14 @@ def poll_bridge():
         req.unlink()
         check(abs(time.time()-data['time'])<2,'expired')
         cmd=data['cmd']
-        check(cmd in set(aliases.values())|{'status'},'unknown')
+        check(cmd in set(aliases.values())|set(native)|{'status','find'},'unknown')
         if not any(a.as_pointer()==state.get('area') for a in getattr(bpy.context.screen,'areas',())):
             raise ValueError('BMOS 画布未激活')
-        if cmd=='status':
+        if cmd=='find':
+            result={'matches':lookup(str(data.get('query',''))[:80])}
+        elif cmd in native:
+            result={'ok':direct(cmd,data.get('value')),'message':history[-1]}
+        elif cmd=='status':
             result={'points':len(state.get('patch',{}).get('ids',[]))}
         else:
             result={'ok':run(cmd),'message':history[-1]}
@@ -531,7 +679,7 @@ def loaded(*args):
     state.clear()
     history.clear()
 
-classes=(BMOS_OT_connect,BMOS_OT_change,BMOS_OT_input,BMOS_OT_click,BMOS_OT_circle,BMOS_OT_focus)
+classes=(BMOS_OT_native,BMOS_OT_connect,BMOS_OT_change,BMOS_OT_input,BMOS_OT_click,BMOS_OT_circle,BMOS_OT_focus)
 hooks=((bpy.app.handlers.undo_post,clear_patch),(bpy.app.handlers.redo_post,clear_patch),(bpy.app.handlers.load_post,loaded))
 def register():
     global handle
@@ -546,6 +694,8 @@ def register():
         keys.append((km,item))
 
 def unregister():
+    index.cache_clear()
+    parse_native.cache_clear()
     global handle
     if active(bpy.context): leave(bpy.context)
     if bpy.app.timers.is_registered(poll_bridge): bpy.app.timers.unregister(poll_bridge)
