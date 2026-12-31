@@ -32,6 +32,16 @@ with tempfile.TemporaryDirectory() as home:
         r=json.loads(proc.stdout.readline())
         assert 'result' in r and not r['result'].get('isError'),r
     assert b.coords(o.data)[0,2]<base[0,2]
+    for cmd in ['find','subsurf']:
+        print(json.dumps(dict(jsonrpc='2.0',id=cmd,method='tools/call',params=dict(name='bmos',arguments=dict(cmd=cmd,query='细分',value=2)))),file=proc.stdin,flush=True)
+        for _ in range(100):
+            if (b.folder/'request').exists(): break
+            time.sleep(.01)
+        b.poll_bridge()
+        r=json.loads(proc.stdout.readline())
+        assert not r['result']['isError'],r
+        if cmd=='find': assert 'object.modifier_add' in str(r)
+        else: assert o.modifiers[0].levels==2
     proc.stdin.close()
     proc.wait(2)
     b.bridge(False)
