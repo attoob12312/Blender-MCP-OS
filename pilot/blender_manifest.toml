@@ -1,6 +1,6 @@
 schema_version = "1.0.0"
 id = "bmos"
-version = "0.4.0"
+version = "0.4.1"
 name = "BMOS • Blender Pilot"
 tagline = "Direct Blender actions with color markers and Chinese commands"
 maintainer = "BMOS"
