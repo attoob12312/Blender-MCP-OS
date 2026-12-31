@@ -3,8 +3,8 @@ import json, sys, time, uuid
 from pathlib import Path
 
 folder=Path.home()/'.bmos01'
-commands=['status','up','down','again','half','reset','find','subsurf','cube','plane','uv_sphere','ico_sphere','cylinder','cone','circle']
-tool=dict(name='bmos',description='find: query operator names. subsurf: active mesh viewport level 1-4. Primitives: value=size for cube/plane, radius otherwise, Blender units. up/down/again/half/reset: circled region.',
+commands=['status','route','up','down','again','half','reset','find','subsurf','cube','plane','uv_sphere','ico_sphere','cylinder','cone','circle']
+tool=dict(name='bmos',description='route: query e.g. 红圈生成一个球向蓝圈前进. status includes marker centers. find: query operator names. subsurf: active mesh viewport level 1-4. Primitives: value=size for cube/plane, radius otherwise, Blender units. up/down/again/half/reset: circled region.',
           inputSchema=dict(type='object',properties={'query':dict(type='string',maxLength=80),'value':dict(type='number'),'cmd':dict(type='string',enum=commands)},required=['cmd'],additionalProperties=False))
 
 def call(cmd,query="",value=None):
@@ -24,7 +24,7 @@ def call(cmd,query="",value=None):
 def respond(r):
     method=r.get('method')
     if method=='initialize':
-        return dict(protocolVersion='2025-06-18',capabilities={'tools':{}},serverInfo=dict(name='BMOS',version='0.3.0'))
+        return dict(protocolVersion='2025-06-18',capabilities={'tools':{}},serverInfo=dict(name='BMOS',version='0.4.0'))
     if method=='ping': return {}
     if method=='tools/list': return {'tools':[tool]}
     if method=='tools/call':
