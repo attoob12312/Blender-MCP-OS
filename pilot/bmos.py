@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-bl_info = dict(name="BMOS • Blender Pilot", author="BMOS", version=(0,4,0),
-               blender=(4,3,0), category="3D View", location="3D View • Ctrl Alt Space")
+bl_info = dict(name="BMOS • Blender Pilot", author="BMOS", version=(0,4,1),
+               blender=(4,3,0), category="3D View", location="3D View • Ctrl Enter")
 import sys
 
 def ai_request(cfg, text, key):
@@ -655,15 +655,17 @@ def route(plan):
 
 class BMOS_OT_input(bpy.types.Operator):
     bl_idname='bmos.input'
-    bl_label='BMOS'
+    bl_label='BMOS 输入指令'
     prompt:bpy.props.StringProperty(name='指令',options={'SKIP_SAVE'})
     def invoke(self,c,e):
         self.prompt=''
-        return c.window_manager.invoke_props_dialog(self,width=360)
+        return c.window_manager.invoke_props_dialog(self,width=420,confirm_text='执行')
     def draw(self,c):
         row=self.layout.row()
         row.activate_init=True
         row.prop(self,'prompt',text='')
+        if history: self.layout.label(text=history[-1][:36])
+        if not active(c): self.layout.label(text='彩圈画布  Ctrl F7    ·    输入指令  Ctrl Enter')
     def execute(self,c):
         s=re.sub(r'[，。！？\s]','',self.prompt.lower())
         if any(ch in self.prompt for ch in '?？') or re.search('不要|别给|取消操作|能否|可不可以|能不能|是否|不想',s):
@@ -736,7 +738,8 @@ def bar(r):
 
 class BMOS_OT_click(bpy.types.Operator):
     bl_idname='bmos.click'
-    bl_label='BMOS • 输入'
+    bl_label='BMOS • 点击悬浮条'
+    bl_options={'INTERNAL'}
     def invoke(self,c,e):
         x,y,w=bar(c.region)
         if not active(c) or (e.type=='LEFTMOUSE' and not
@@ -872,7 +875,13 @@ class BMOS_OT_focus(bpy.types.Operator):
         if full:
             if 'FINISHED' not in bpy.ops.screen.screen_full_area(use_hide_panels=True):
                 return {'CANCELLED'}
-        area=next(a for a in win.screen.areas if a.type=='VIEW_3D' and a.spaces.active==sp)
+        views=[a for a in win.screen.areas if a.type=='VIEW_3D']
+        area=next((a for a in views if a.spaces.active==sp),None)
+        if area is None and len(views)==1: area=views[0]
+        if area is None:
+            self.report({'WARNING'},'未能定位视口，按 Ctrl Enter 输入')
+            return {'CANCELLED'}
+        sp=area.spaces.active
         state.update(area=area.as_pointer(),regions=old,full=full,pen='红')
         for r in old: setattr(sp,r,False)
         history.clear()
@@ -891,19 +900,53 @@ def loaded(*args):
     state.clear()
     history.clear()
 
-classes=(BMOS_OT_route,BMOS_OT_native,BMOS_OT_connect,BMOS_OT_change,BMOS_OT_input,BMOS_OT_click,BMOS_OT_circle,BMOS_OT_focus)
+def header_entry(self,c):
+    row=self.layout.row(align=True)
+    row.operator_context='INVOKE_REGION_WIN'
+    row.operator('bmos.input',text='BMOS 输入')
+    row.operator('bmos.focus',text='退出画布' if active(c) else '画布')
+
+def view_entry(self,c):
+    col=self.layout.column()
+    col.operator_context='INVOKE_REGION_WIN'
+    col.operator('bmos.input',text='BMOS 输入指令')
+    col.operator('bmos.focus',text='BMOS 切换画布')
+
+class BMOS_PT_access(bpy.types.Panel):
+    bl_label='BMOS 0.4.1'
+    bl_space_type='VIEW_3D'
+    bl_region_type='UI'
+    bl_category='BMOS'
+    def draw(self,c):
+        col=self.layout.column(align=True)
+        col.operator_context='INVOKE_REGION_WIN'
+        col.operator('bmos.input',text='输入指令   Ctrl Enter')
+        col.operator('bmos.focus',text='退出画布' if active(c) else '进入画布')
+        col.operator('bmos.connect',text='连接 AI')
+        if history: col.label(text=history[-1][:28])
+
+menu_hooks=((getattr(bpy.types,'VIEW3D_MT_editor_menus',bpy.types.VIEW3D_HT_header),header_entry),
+            (bpy.types.VIEW3D_MT_view,view_entry))
+
+def bind_keys(wm):
+    kc=wm.keyconfigs.addon
+    if kc is None: return
+    km=kc.keymaps.new(name='3D View',space_type='VIEW_3D')
+    for op,key,ctrl in [('focus','F7',True),('circle','RIGHTMOUSE',False),
+                        ('click','LEFTMOUSE',False),('input','RET',True),('input','NUMPAD_ENTER',True)]:
+        item=km.keymap_items.new('bmos.'+op,key,'PRESS',ctrl=ctrl,head=True)
+        keys.append((km,item))
+
+classes=(BMOS_PT_access,BMOS_OT_route,BMOS_OT_native,BMOS_OT_connect,BMOS_OT_change,BMOS_OT_input,BMOS_OT_click,BMOS_OT_circle,BMOS_OT_focus)
 hooks=((bpy.app.handlers.undo_post,clear_patch),(bpy.app.handlers.redo_post,clear_patch),(bpy.app.handlers.load_post,loaded))
 def register():
     global handle
     for cls in classes: bpy.utils.register_class(cls)
     for lst,fn in hooks: lst.append(fn)
+    for menu,fn in menu_hooks: menu.append(fn)
+    bind_keys(bpy.context.window_manager)
     if bpy.app.background: return
     handle=bpy.types.SpaceView3D.draw_handler_add(draw,(),'WINDOW','POST_PIXEL')
-    km=bpy.context.window_manager.keyconfigs.addon.keymaps.new(name='3D View',space_type='VIEW_3D')
-    for op,key,ctrl,alt in [('focus','SPACE',True,True),('circle','RIGHTMOUSE',False,False),
-                            ('click','LEFTMOUSE',False,False),('click','RET',True,False)]:
-        item=km.keymap_items.new('bmos.'+op,key,'PRESS',ctrl=ctrl,alt=alt,head=True)
-        keys.append((km,item))
 
 def unregister():
     index.cache_clear()
@@ -916,6 +959,7 @@ def unregister():
     if handle:
         bpy.types.SpaceView3D.draw_handler_remove(handle,'WINDOW')
         handle=None
+    for menu,fn in menu_hooks: menu.remove(fn)
     for km,item in keys: km.keymap_items.remove(item)
     keys.clear()
     for lst,fn in hooks: lst.remove(fn)
