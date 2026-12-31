@@ -21,7 +21,7 @@ class Mock(BaseHTTPRequestHandler):
         assert set(payload)=={'model','stream','messages'}
         line=payload['messages'][1]['content']
         if payload['model']=='personal': assert self.headers['Authorization']=='Bearer secret'
-        cmd={'往上抬一步':'up','给这儿抬一抬':'up','降下来':'down'}.get(line,'delete')
+        cmd={'帮忙把细分调成3级':'["subsurf",3]','往上抬一步':'up','给这儿抬一抬':'up','降下来':'down'}.get(line,'delete')
         self.send_json({'choices':[{'message':{'content':cmd}}]})
 try: server=HTTPServer(('127.0.0.1',11434),Mock)
 except OSError: server=HTTPServer(('127.0.0.1',0),Mock)
@@ -67,6 +67,11 @@ try:
         say('降下来')
         say('取消')
         assert not b.job
+        say('帮忙把细分调成3级')
+        wait()
+        assert o.modifiers[0].levels==3
+        o.modifiers.remove(o.modifiers[0])
+        b.remember(o,[0])
         say('断开AI')
         assert not b.ai and not b.settings_file.exists()
         bpy.ops.bmos.connect(mode='CUSTOM',base='http://127.0.0.1:0/v1',model='x')
