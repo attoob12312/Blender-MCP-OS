@@ -1,0 +1,13 @@
+schema_version = "1.0.0"
+id = "bmos"
+version = "0.4.0"
+name = "BMOS • Blender Pilot"
+tagline = "Direct Blender actions with color markers and Chinese commands"
+maintainer = "BMOS"
+type = "add-on"
+tags = ["3D View"]
+blender_version_min = "4.3.0"
+license = ["SPDX:GPL-3.0-or-later"]
+[permissions]
+files = "Store model settings and optional local MCP messages"
+network = "Send prompts to a model endpoint when connected"
