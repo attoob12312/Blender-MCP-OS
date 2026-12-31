@@ -1,0 +1,639 @@
+[
+ {
+  "command": "把胳膊抬起来",
+  "methodA_literal_keywords": [
+   "arm",
+   "raise",
+   "lift"
+  ],
+  "methodA_top5": [
+   {
+    "score": 3,
+    "idname": "anim.version_bone_hide_property",
+    "label": "Version Bone Hide Property",
+    "hits": [
+     "arm"
+    ]
+   },
+   {
+    "score": 3,
+    "idname": "armature.align",
+    "label": "Align Bones",
+    "hits": [
+     "arm"
+    ]
+   },
+   {
+    "score": 3,
+    "idname": "armature.assign_to_collection",
+    "label": "Assign to Collection",
+    "hits": [
+     "arm"
+    ]
+   },
+   {
+    "score": 3,
+    "idname": "armature.autoside_names",
+    "label": "Auto-Name by Axis",
+    "hits": [
+     "arm"
+    ]
+   },
+   {
+    "score": 3,
+    "idname": "armature.bone_primitive_add",
+    "label": "Add Bone",
+    "hits": [
+     "arm"
+    ]
+   }
+  ],
+  "methodB_mapped_keywords": [
+   "rotate",
+   "pose",
+   "bone"
+  ],
+  "methodB_category_boost": {
+   "pose": 3,
+   "transform": 2
+  },
+  "methodB_top5": [
+   {
+    "score": 7,
+    "idname": "pose.autoside_names",
+    "label": "Auto-Name by Axis",
+    "hits": [
+     "pose",
+     "bone"
+    ]
+   },
+   {
+    "score": 7,
+    "idname": "pose.constraint_add",
+    "label": "Add Constraint",
+    "hits": [
+     "pose",
+     "bone"
+    ]
+   },
+   {
+    "score": 7,
+    "idname": "pose.constraint_add_with_targets",
+    "label": "Add Constraint (with Targets)",
+    "hits": [
+     "pose",
+     "bone"
+    ]
+   },
+   {
+    "score": 7,
+    "idname": "pose.constraints_clear",
+    "label": "Clear Pose Constraints",
+    "hits": [
+     "pose",
+     "bone"
+    ]
+   },
+   {
+    "score": 7,
+    "idname": "pose.constraints_copy",
+    "label": "Copy Constraints to Selected Bones",
+    "hits": [
+     "pose",
+     "bone"
+    ]
+   }
+  ]
+ },
+ {
+  "command": "把这块皮拉长",
+  "methodA_literal_keywords": [
+   "skin",
+   "stretch",
+   "elongate"
+  ],
+  "methodA_top5": [
+   {
+    "score": 3,
+    "idname": "constraint.stretchto_reset",
+    "label": "Reset Original Length",
+    "hits": [
+     "stretch"
+    ]
+   },
+   {
+    "score": 3,
+    "idname": "curves.set_selection_domain",
+    "label": "Set Select Mode",
+    "hits": [
+     "skin"
+    ]
+   },
+   {
+    "score": 3,
+    "idname": "grease_pencil.layer_mask_add",
+    "label": "Add New Mask Layer",
+    "hits": [
+     "skin"
+    ]
+   },
+   {
+    "score": 3,
+    "idname": "mask.layer_new",
+    "label": "Add Mask Layer",
+    "hits": [
+     "skin"
+    ]
+   },
+   {
+    "score": 3,
+    "idname": "mesh.customdata_mask_clear",
+    "label": "Clear Sculpt Mask Data",
+    "hits": [
+     "skin"
+    ]
+   }
+  ],
+  "methodB_mapped_keywords": [
+   "scale",
+   "resize",
+   "proportional"
+  ],
+  "methodB_category_boost": {
+   "transform": 3,
+   "mesh": 1
+  },
+  "methodB_top5": [
+   {
+    "score": 8,
+    "idname": "transform.bbone_resize",
+    "label": "Scale B-Bone",
+    "hits": [
+     "scale",
+     "resize"
+    ]
+   },
+   {
+    "score": 8,
+    "idname": "transform.resize",
+    "label": "Resize",
+    "hits": [
+     "scale",
+     "resize"
+    ]
+   },
+   {
+    "score": 8,
+    "idname": "transform.skin_resize",
+    "label": "Skin Resize",
+    "hits": [
+     "scale",
+     "resize"
+    ]
+   },
+   {
+    "score": 3,
+    "idname": "brush.scale_size",
+    "label": "Scale Sculpt/Paint Brush Size",
+    "hits": [
+     "scale"
+    ]
+   },
+   {
+    "score": 3,
+    "idname": "clip.apply_solution_scale",
+    "label": "Apply Solution Scale",
+    "hits": [
+     "scale"
+    ]
+   }
+  ]
+ },
+ {
+  "command": "把模型导出成 GLB",
+  "methodA_literal_keywords": [
+   "export",
+   "glb",
+   "gltf"
+  ],
+  "methodA_top5": [
+   {
+    "score": 6,
+    "idname": "export_scene.gltf",
+    "label": "Export glTF 2.0",
+    "hits": [
+     "export",
+     "gltf"
+    ]
+   },
+   {
+    "score": 6,
+    "idname": "node.gltf_settings_node_operator",
+    "label": "glTF Material Output",
+    "hits": [
+     "export",
+     "gltf"
+    ]
+   },
+   {
+    "score": 3,
+    "idname": "anim.keying_set_export",
+    "label": "Export Keying Set...",
+    "hits": [
+     "export"
+    ]
+   },
+   {
+    "score": 3,
+    "idname": "collection.export_all",
+    "label": "Export All",
+    "hits": [
+     "export"
+    ]
+   },
+   {
+    "score": 3,
+    "idname": "collection.exporter_add",
+    "label": "Add Exporter",
+    "hits": [
+     "export"
+    ]
+   }
+  ],
+  "methodB_mapped_keywords": [
+   "export",
+   "gltf"
+  ],
+  "methodB_category_boost": {
+   "export_scene": 3
+  },
+  "methodB_top5": [
+   {
+    "score": 9,
+    "idname": "export_scene.gltf",
+    "label": "Export glTF 2.0",
+    "hits": [
+     "export",
+     "gltf"
+    ]
+   },
+   {
+    "score": 6,
+    "idname": "export_scene.fbx",
+    "label": "Export FBX",
+    "hits": [
+     "export"
+    ]
+   },
+   {
+    "score": 6,
+    "idname": "node.gltf_settings_node_operator",
+    "label": "glTF Material Output",
+    "hits": [
+     "export",
+     "gltf"
+    ]
+   },
+   {
+    "score": 3,
+    "idname": "anim.keying_set_export",
+    "label": "Export Keying Set...",
+    "hits": [
+     "export"
+    ]
+   },
+   {
+    "score": 3,
+    "idname": "collection.export_all",
+    "label": "Export All",
+    "hits": [
+     "export"
+    ]
+   }
+  ]
+ },
+ {
+  "command": "给表面加细分",
+  "methodA_literal_keywords": [
+   "subdivision",
+   "subdivide",
+   "surface"
+  ],
+  "methodA_top5": [
+   {
+    "score": 6,
+    "idname": "object.multires_subdivide",
+    "label": "Multires Subdivide",
+    "hits": [
+     "subdivision",
+     "subdivide"
+    ]
+   },
+   {
+    "score": 6,
+    "idname": "object.multires_unsubdivide",
+    "label": "Unsubdivide",
+    "hits": [
+     "subdivision",
+     "subdivide"
+    ]
+   },
+   {
+    "score": 4,
+    "idname": "object.subdivision_set",
+    "label": "Subdivision Set",
+    "hits": [
+     "subdivision",
+     "surface"
+    ]
+   },
+   {
+    "score": 3,
+    "idname": "armature.subdivide",
+    "label": "Subdivide",
+    "hits": [
+     "subdivide"
+    ]
+   },
+   {
+    "score": 3,
+    "idname": "curve.subdivide",
+    "label": "Subdivide",
+    "hits": [
+     "subdivide"
+    ]
+   }
+  ],
+  "methodB_mapped_keywords": [
+   "subdivision",
+   "modifier",
+   "subdivide"
+  ],
+  "methodB_category_boost": {
+   "object": 2,
+   "mesh": 1
+  },
+  "methodB_top5": [
+   {
+    "score": 7,
+    "idname": "object.multires_subdivide",
+    "label": "Multires Subdivide",
+    "hits": [
+     "subdivision",
+     "subdivide"
+    ]
+   },
+   {
+    "score": 7,
+    "idname": "object.multires_unsubdivide",
+    "label": "Unsubdivide",
+    "hits": [
+     "subdivision",
+     "subdivide"
+    ]
+   },
+   {
+    "score": 5,
+    "idname": "object.multires_rebuild_subdiv",
+    "label": "Rebuild Lower Subdivisions",
+    "hits": [
+     "subdivision"
+    ]
+   },
+   {
+    "score": 5,
+    "idname": "object.subdivision_set",
+    "label": "Subdivision Set",
+    "hits": [
+     "subdivision"
+    ]
+   },
+   {
+    "score": 4,
+    "idname": "object.add_modifier_menu",
+    "label": "Add Modifier",
+    "hits": [
+     "modifier"
+    ]
+   }
+  ]
+ },
+ {
+  "command": "把两个物体合并",
+  "methodA_literal_keywords": [
+   "merge",
+   "join",
+   "combine"
+  ],
+  "methodA_top5": [
+   {
+    "score": 6,
+    "idname": "node.join_nodes",
+    "label": "Join Nodes",
+    "hits": [
+     "merge",
+     "join"
+    ]
+   },
+   {
+    "score": 5,
+    "idname": "cycles.merge_images",
+    "label": "Merge Images",
+    "hits": [
+     "merge",
+     "combine"
+    ]
+   },
+   {
+    "score": 5,
+    "idname": "grease_pencil.layer_merge",
+    "label": "Merge",
+    "hits": [
+     "merge",
+     "combine"
+    ]
+   },
+   {
+    "score": 3,
+    "idname": "anim.merge_animation",
+    "label": "Merge Animation",
+    "hits": [
+     "merge"
+    ]
+   },
+   {
+    "score": 3,
+    "idname": "armature.click_extrude",
+    "label": "Extrude to Cursor",
+    "hits": [
+     "join"
+    ]
+   }
+  ],
+  "methodB_mapped_keywords": [
+   "join",
+   "merge"
+  ],
+  "methodB_category_boost": {
+   "object": 3
+  },
+  "methodB_top5": [
+   {
+    "score": 6,
+    "idname": "object.join",
+    "label": "Join",
+    "hits": [
+     "join"
+    ]
+   },
+   {
+    "score": 6,
+    "idname": "object.join_shapes",
+    "label": "Join as Shapes",
+    "hits": [
+     "join"
+    ]
+   },
+   {
+    "score": 6,
+    "idname": "object.join_uvs",
+    "label": "Transfer UV Maps",
+    "hits": [
+     "join"
+    ]
+   },
+   {
+    "score": 5,
+    "idname": "node.join_nodes",
+    "label": "Join Nodes",
+    "hits": [
+     "join",
+     "merge"
+    ]
+   },
+   {
+    "score": 3,
+    "idname": "armature.click_extrude",
+    "label": "Extrude to Cursor",
+    "hits": [
+     "join"
+    ]
+   }
+  ]
+ },
+ {
+  "command": "让相机对准模型",
+  "methodA_literal_keywords": [
+   "camera",
+   "aim",
+   "point",
+   "align"
+  ],
+  "methodA_top5": [
+   {
+    "score": 5,
+    "idname": "object.transform_axis_target",
+    "label": "Look at Surface",
+    "hits": [
+     "camera",
+     "point"
+    ]
+   },
+   {
+    "score": 5,
+    "idname": "view3d.camera_to_view",
+    "label": "Align Camera to View",
+    "hits": [
+     "camera",
+     "align"
+    ]
+   },
+   {
+    "score": 3,
+    "idname": "camera.preset_add",
+    "label": "Add Camera Preset",
+    "hits": [
+     "camera"
+    ]
+   },
+   {
+    "score": 3,
+    "idname": "camera.safe_areas_preset_add",
+    "label": "Add Safe Area Preset",
+    "hits": [
+     "camera"
+    ]
+   },
+   {
+    "score": 3,
+    "idname": "clip.camera_preset_add",
+    "label": "Add Camera Preset",
+    "hits": [
+     "camera"
+    ]
+   }
+  ],
+  "methodB_mapped_keywords": [
+   "camera",
+   "view",
+   "selected",
+   "frame"
+  ],
+  "methodB_category_boost": {
+   "view3d": 3,
+   "object": 1
+  },
+  "methodB_top5": [
+   {
+    "score": 11,
+    "idname": "view3d.camera_to_view_selected",
+    "label": "Camera Fit Frame to Selected",
+    "hits": [
+     "camera",
+     "view",
+     "selected",
+     "frame"
+    ]
+   },
+   {
+    "score": 9,
+    "idname": "view3d.view_center_camera",
+    "label": "Frame Camera Bounds",
+    "hits": [
+     "camera",
+     "view",
+     "frame"
+    ]
+   },
+   {
+    "score": 9,
+    "idname": "view3d.view_selected",
+    "label": "Frame Selected",
+    "hits": [
+     "view",
+     "selected",
+     "frame"
+    ]
+   },
+   {
+    "score": 7,
+    "idname": "object.fix_to_camera",
+    "label": "Fix to Scene Camera",
+    "hits": [
+     "camera",
+     "selected",
+     "frame"
+    ]
+   },
+   {
+    "score": 7,
+    "idname": "view3d.camera_background_image_add",
+    "label": "Add Camera Background Image",
+    "hits": [
+     "camera",
+     "view"
+    ]
+   }
+  ]
+ }
+]

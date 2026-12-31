@@ -1,0 +1,96 @@
+{
+  "multi_object_scene_raycast": {
+    "grid": "41x41",
+    "hits": {
+      "front": 489,
+      "back": 125,
+      "none": 1067
+    },
+    "total_s": 0.016878925000014533,
+    "note": "后球被前球遮挡部分不会出现在命中里; scene.ray_cast 只返回最近命中"
+  },
+  "multi_object_single_bvh_back_only_hits": 489,
+  "modifier_evaluated": {
+    "base_verts": 482,
+    "evaluated_verts": 7938,
+    "evaluated_faces": 7936,
+    "eval_time_s": 0.1332732839999835,
+    "pilot_id_attr_survives": true,
+    "pilot_id_stats": {
+      "min": 0,
+      "max": 481,
+      "unique": 482
+    },
+    "vertex_group_in_eval": true,
+    "note": "细分后新顶点 pilot_id 为插值结果, 非唯一原ID; 区域映射不能只靠整数ID"
+  },
+  "modifier_displace_only": {
+    "evaluated_verts": 7938,
+    "same_count_as_subd_only": true
+  },
+  "region_saved": {
+    "count": 161,
+    "total_verts": 482
+  },
+  "region_after_move": {
+    "index_still_valid": true,
+    "mean_displacement": 0.10000002384185791
+  },
+  "region_after_topology_delete": {
+    "verts_before": 482,
+    "verts_after": 241,
+    "saved_idx_out_of_range_rate": 0.484472049689441,
+    "in_range_but_wrong_vertex_rate": 1.0,
+    "conclusion": "拓扑变化后裸索引不可信; 需 count+坐标指纹校验或持久ID属性重映射"
+  },
+  "region_view_change": {
+    "method": "存 (object, vert_indices, weights, 保存时坐标指纹)",
+    "evidence": "D-设计推断: 集合本身不依赖视角; 是否仍可见需按新视角重做背面/遮挡判定"
+  },
+  "view3d_utils_fake_context": {
+    "projected_px": [
+      1072.0677490234375,
+      614.7118530273438
+    ],
+    "expected_px": [
+      1072.0677810072737,
+      614.7118540048491
+    ],
+    "max_err_px": 3.198383615199418e-05,
+    "ray_dir_dot_to_point": 1.0000000046566129,
+    "ray_origin": [
+      -0.0,
+      0.0,
+      4.0
+    ],
+    "note": "headless 无真实 Region/RegionView3D(context.region=None); 用伪造对象核对公式与 numpy 投影一致"
+  },
+  "gpu_headless": {
+    "init_ok": false,
+    "error": "SystemError: GPU functions for drawing requires the gpu module to be initialized. See gpu.init.",
+    "note": "无显示器/GPU 时 gpu 模块不可用; GPU 深度缓冲选区方案本环境测不了(D)"
+  },
+  "grid_vs_full_small_r40": {
+    "verts": 99542,
+    "candidates": 2677,
+    "inside": 1785,
+    "full_s": 0.0021962990000474747,
+    "grid_query_s": 0.0019941259999995964,
+    "match": true
+  },
+  "grid_vs_full_medium_r150": {
+    "verts": 99542,
+    "candidates": 40752,
+    "inside": 28935,
+    "full_s": 0.0201973650000582,
+    "grid_query_s": 0.019075113999974747,
+    "match": true
+  },
+  "curvature_laplacian": {
+    "verts": 9902,
+    "time_s": 0.008534138999948482,
+    "laplacian_mag_mean": 0.000830615954913483,
+    "laplacian_mag_median": 0.00088927513425135,
+    "note": "均匀球面上 Laplacian 幅值应近似恒定(与边长平方成正比), 可作相对曲率/平滑权重依据; 绝对曲率需 cotangent 权重归一化(D,未实现)"
+  }
+}

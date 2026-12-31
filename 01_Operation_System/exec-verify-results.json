@@ -1,0 +1,54 @@
+{
+ "arm_raise": {
+  "bone": "upper_arm.L",
+  "rotation_before_deg": [
+   0.0,
+   -0.0,
+   0.0
+  ],
+  "operator_transform_rotate_result": "{'FINISHED'}",
+  "rotation_after_operator_deg": [
+   45.0,
+   -0.0,
+   0.0
+  ],
+  "rotation_final_deg": [
+   45.0,
+   -0.0,
+   0.0
+  ],
+  "tail_world_after": [
+   0.2121,
+   0.0,
+   1.6121
+  ],
+  "tail_height_before": 1.4,
+  "raised": true
+ },
+ "skin_stretch": {
+  "object": "Cube",
+  "dimensions_before": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "operator_transform_resize_result": "{'FINISHED'}",
+  "dimensions_after": [
+   1.5,
+   1.0,
+   1.0
+  ],
+  "x_grew": true
+ },
+ "export_glb": {
+  "path": "/home/hatch/workspace/tools/blender-intent/verify-export.glb",
+  "exists": true,
+  "size_bytes": 2108
+ },
+ "subdivision": {
+  "modifier": "SUBSURF",
+  "levels": 2,
+  "evaluated_vertices": 98,
+  "base_vertices": 8
+ }
+}

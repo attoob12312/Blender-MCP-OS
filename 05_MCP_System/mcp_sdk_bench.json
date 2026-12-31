@@ -1,0 +1,47 @@
+{
+  "experiment": "MCP Python SDK stdio client vs minimal FastMCP server",
+  "evidence_level": "A",
+  "python": "3.12.3",
+  "spawn_plus_initialize_ms": 2390.359,
+  "initialize_ms": 2297.307,
+  "protocol_version": "2025-11-25",
+  "server_info": {
+    "name": "blender-pilot-minimal",
+    "version": "1.30.0"
+  },
+  "tools": [
+    "ping",
+    "scene_summary",
+    "move_object",
+    "scene_delta"
+  ],
+  "tools_list_json_bytes": 1603,
+  "tools_list": {
+    "n": 100,
+    "median_ms": 1.7977,
+    "p95_ms": 61.8183,
+    "min_ms": 1.5692
+  },
+  "ping_result_text": "{\n  \"ok\": true,\n  \"pid\": 3146,\n  \"time\": 1798701792.3780615,\n  \"maxrss_kb\": 53588\n}",
+  "tools_call_ping": {
+    "n": 200,
+    "median_ms": 2.0027,
+    "p95_ms": 65.897,
+    "min_ms": 1.4812
+  },
+  "tools_call_move_object": {
+    "n": 200,
+    "median_ms": 2.6611,
+    "p95_ms": 68.1372,
+    "min_ms": 1.5123
+  },
+  "scene_summary_100_objects_bytes": 10961,
+  "scene_summary_1_object_bytes": 177,
+  "scene_delta_bytes": 177,
+  "resources": [
+    "blender://scene/summary"
+  ],
+  "prompts": [
+    "raise_selected"
+  ]
+}

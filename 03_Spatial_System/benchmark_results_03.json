@@ -1,0 +1,484 @@
+{
+  "module": "03_Spatial_System",
+  "blender": "5.3.1",
+  "benchmarks": {
+    "10000": {
+      "target_verts": 10000,
+      "blender": "5.3.1",
+      "numpy": "2.3.4",
+      "rss_start_mb": 281.37890625,
+      "verts": 10100,
+      "faces": 10000,
+      "rings": 100,
+      "segs": 100,
+      "mesh_build_s": 0.01324794800007112,
+      "edges": 20100,
+      "rss_after_mesh_mb": 286.0078125,
+      "rss_mesh_delta_mb": 3.4296875,
+      "foreach_get_co_s": 0.0005561130000160119,
+      "foreach_get_normal_s": 0.0012543189999405513,
+      "project_s": 0.0003722769999967568,
+      "lasso_points": 48,
+      "lasso_numpy_s": 0.0022736949999853096,
+      "lasso_numpy_all_s": [
+        0.0021515720000024885,
+        0.0022736949999853096,
+        0.002516217999982473
+      ],
+      "bbox_candidates": 4640,
+      "inside_total": 3148,
+      "lasso_python_s_measured": 0.29576182699997844,
+      "lasso_python_measured_on": 4640,
+      "lasso_python_extrapolated_full_candidates_s": 0.29576182699997844,
+      "python_numpy_agree_on_sample": true,
+      "inside_front": 1236,
+      "inside_back": 1912,
+      "backface_false_rate_without_filter": 0.6073697585768743,
+      "region_center": [
+        0.16911403788705764,
+        0.10018401348233995,
+        0.9301575872215252
+      ],
+      "region_bbox_min": [
+        -0.2051207423210144,
+        -0.3103797435760498,
+        0.3681245446205139
+      ],
+      "region_bbox_max": [
+        0.8842700123786926,
+        0.557651162147522,
+        1.0
+      ],
+      "region_mean_normal": [
+        0.17800600826740265,
+        0.10543641448020935,
+        0.9783644676208496
+      ],
+      "faces_all_inside": 1093,
+      "faces_any_inside": 1279,
+      "faces_classify_s": 0.0006912549999924522,
+      "edges_all_inside": 2329,
+      "edges_any_inside": 2515,
+      "edges_classify_s": 0.003682002999994438,
+      "smooth_weight_s": 0.00571245399999043,
+      "smooth_weight_mean": 0.559722113412142,
+      "bvh_build_s": 0.0072916390000727915,
+      "rss_bvh_delta_mb": 2.703125,
+      "bvh_ray_sample_n": 1236,
+      "bvh_ray_sample_s": 0.012424506000002111,
+      "bvh_ray_per_ray_us": 10.052189320390058,
+      "bvh_occluded_in_front_sample": 0,
+      "bvh_occluded_rate_front_sample": 0.0,
+      "bvh_extrapolated_all_front_s": 0.012424506000002111,
+      "bvh_back_sample_n": 500,
+      "bvh_back_occluded": 500,
+      "bvh_back_occluded_rate": 1.0,
+      "kdtree_build_s": 0.010514194999927895,
+      "rss_kdtree_delta_mb": 0.2734375,
+      "kdtree_find_range_0.3_s": 0.0006796280000571642,
+      "kdtree_find_range_0.3_n": 902,
+      "kdtree_find_n100_s": 4.0721000004850794e-05,
+      "symmetry_sample_n": 1000,
+      "symmetry_query_s": 0.001962849000051392,
+      "symmetry_mean_nearest_dist": 2.4157925098588563e-18,
+      "symmetry_max_nearest_dist": 1.723350470473142e-16,
+      "screen_grid_build_s": 0.019032100000003993,
+      "screen_grid_query_s": 0.0022196139999550724,
+      "screen_grid_candidates_after_bbox": 4640,
+      "screen_grid_matches_full": true,
+      "lasso16_numpy_s": 0.0008831630000258883,
+      "lasso16_inside": 3035,
+      "lasso16_symdiff_rate_vs_48": 0.051143583227446,
+      "loadavg_at_end": [
+        1.345703125,
+        1.43310546875,
+        0.79150390625
+      ],
+      "rss_end_mb": 293.89453125,
+      "rss_total_delta_mb": 12.515625
+    },
+    "100000": {
+      "target_verts": 100000,
+      "blender": "5.3.1",
+      "numpy": "2.3.4",
+      "rss_start_mb": 281.2578125,
+      "verts": 100172,
+      "faces": 99856,
+      "rings": 316,
+      "segs": 316,
+      "mesh_build_s": 0.1089883470000359,
+      "edges": 200028,
+      "rss_after_mesh_mb": 302.58203125,
+      "rss_mesh_delta_mb": 11.08984375,
+      "foreach_get_co_s": 0.00557239500005835,
+      "foreach_get_normal_s": 0.012578555999994023,
+      "project_s": 0.002203730000019277,
+      "lasso_points": 48,
+      "lasso_numpy_s": 0.015952068000046893,
+      "lasso_numpy_all_s": [
+        0.015003627999931268,
+        0.015952068000046893,
+        0.018073834999995597
+      ],
+      "bbox_candidates": 45585,
+      "inside_total": 30754,
+      "lasso_python_s_measured": 3.1057665990000487,
+      "lasso_python_measured_on": 45585,
+      "lasso_python_extrapolated_full_candidates_s": 3.1057665990000487,
+      "python_numpy_agree_on_sample": true,
+      "inside_front": 11988,
+      "inside_back": 18766,
+      "backface_false_rate_without_filter": 0.6101970475385315,
+      "region_center": [
+        0.17481087864926478,
+        0.10395179031077122,
+        0.9276301483432571
+      ],
+      "region_bbox_min": [
+        -0.20668989419937134,
+        -0.3092286288738251,
+        0.3409819006919861
+      ],
+      "region_bbox_max": [
+        0.8985671401023865,
+        0.5599786043167114,
+        1.0
+      ],
+      "region_mean_normal": [
+        0.18408600986003876,
+        0.10946575552225113,
+        0.9767955541610718
+      ],
+      "faces_all_inside": 11536,
+      "faces_any_inside": 12124,
+      "faces_classify_s": 0.0063771400000405265,
+      "edges_all_inside": 23524,
+      "edges_any_inside": 24112,
+      "edges_classify_s": 0.03734111800008577,
+      "smooth_weight_s": 0.04469848500002627,
+      "smooth_weight_mean": 0.5640059596500872,
+      "bvh_build_s": 0.08039451900003769,
+      "rss_bvh_delta_mb": 30.94140625,
+      "bvh_ray_sample_n": 2000,
+      "bvh_ray_sample_s": 0.05993136600000071,
+      "bvh_ray_per_ray_us": 29.965683000000354,
+      "bvh_occluded_in_front_sample": 0,
+      "bvh_occluded_rate_front_sample": 0.0,
+      "bvh_extrapolated_all_front_s": 0.35922860780400423,
+      "bvh_back_sample_n": 500,
+      "bvh_back_occluded": 500,
+      "bvh_back_occluded_rate": 1.0,
+      "kdtree_build_s": 0.10463295599993216,
+      "rss_kdtree_delta_mb": 2.68359375,
+      "kdtree_find_range_0.3_s": 0.00897358700001405,
+      "kdtree_find_range_0.3_n": 8516,
+      "kdtree_find_n100_s": 5.696499999885418e-05,
+      "symmetry_sample_n": 1000,
+      "symmetry_query_s": 0.0034480330000405957,
+      "symmetry_mean_nearest_dist": 1.014160775713127e-18,
+      "symmetry_max_nearest_dist": 1.505542168484905e-16,
+      "screen_grid_build_s": 0.012130906000038522,
+      "screen_grid_query_s": 0.016508852000015395,
+      "screen_grid_candidates_after_bbox": 45585,
+      "screen_grid_matches_full": true,
+      "lasso16_numpy_s": 0.005833656000049814,
+      "lasso16_inside": 29565,
+      "lasso16_symdiff_rate_vs_48": 0.056350393444755155,
+      "loadavg_at_end": [
+        1.31787109375,
+        1.42578125,
+        0.79296875
+      ],
+      "rss_end_mb": 384.3359375,
+      "rss_total_delta_mb": 103.078125
+    },
+    "500000": {
+      "target_verts": 500000,
+      "blender": "5.3.1",
+      "numpy": "2.3.4",
+      "rss_start_mb": 281.12109375,
+      "verts": 500556,
+      "faces": 499849,
+      "rings": 707,
+      "segs": 707,
+      "mesh_build_s": 0.6484118030000445,
+      "edges": 1000405,
+      "rss_after_mesh_mb": 367.328125,
+      "rss_mesh_delta_mb": 51.5390625,
+      "foreach_get_co_s": 0.030184360000021115,
+      "foreach_get_normal_s": 0.06577944299999672,
+      "project_s": 0.036374308999938876,
+      "lasso_points": 48,
+      "lasso_numpy_s": 0.08154550300002938,
+      "lasso_numpy_all_s": [
+        0.07230292200006261,
+        0.08154550300002938,
+        0.09313625999993747
+      ],
+      "bbox_candidates": 227312,
+      "inside_total": 153041,
+      "lasso_python_s_measured": 6.6920031409999865,
+      "lasso_python_measured_on": 100000,
+      "lasso_python_extrapolated_full_candidates_s": 15.21172617986989,
+      "python_numpy_agree_on_sample": true,
+      "inside_front": 59527,
+      "inside_back": 93514,
+      "backface_false_rate_without_filter": 0.6110388719362785,
+      "region_center": [
+        0.17618120958270492,
+        0.10495723435692754,
+        0.927059361626941
+      ],
+      "region_bbox_min": [
+        -0.208529531955719,
+        -0.31120067834854126,
+        0.33342286944389343
+      ],
+      "region_bbox_max": [
+        0.9025230407714844,
+        0.5622026324272156,
+        1.0
+      ],
+      "region_mean_normal": [
+        0.18555183708667755,
+        0.11053941398859024,
+        0.9763972163200378
+      ],
+      "faces_all_inside": 58510,
+      "faces_any_inside": 59837,
+      "faces_classify_s": 0.03293229500002326,
+      "edges_all_inside": 118037,
+      "edges_any_inside": 119364,
+      "edges_classify_s": 0.18930333800005883,
+      "smooth_weight_s": 0.22825001000001066,
+      "smooth_weight_mean": 0.5653702649756319,
+      "bvh_build_s": 1.099674690000029,
+      "rss_bvh_delta_mb": 158.375,
+      "bvh_ray_sample_n": 2000,
+      "bvh_ray_sample_s": 0.02435294800000065,
+      "bvh_ray_per_ray_us": 12.176474000000326,
+      "bvh_occluded_in_front_sample": 0,
+      "bvh_occluded_rate_front_sample": 0.0,
+      "bvh_extrapolated_all_front_s": 0.7248289677980193,
+      "bvh_back_sample_n": 500,
+      "bvh_back_occluded": 500,
+      "bvh_back_occluded_rate": 1.0,
+      "kdtree_build_s": 0.5489120240000602,
+      "rss_kdtree_delta_mb": 13.37890625,
+      "kdtree_find_range_0.3_s": 0.058230238999954054,
+      "kdtree_find_range_0.3_n": 42049,
+      "kdtree_find_n100_s": 0.00011439100001098268,
+      "symmetry_sample_n": 1000,
+      "symmetry_query_s": 0.005708497999989959,
+      "symmetry_mean_nearest_dist": 0.00127365487968018,
+      "symmetry_max_nearest_dist": 0.004189272876828909,
+      "screen_grid_build_s": 0.07284711700003754,
+      "screen_grid_query_s": 0.10293555299995205,
+      "screen_grid_candidates_after_bbox": 227312,
+      "screen_grid_matches_full": true,
+      "lasso16_numpy_s": 0.03399019900007261,
+      "lasso16_inside": 147206,
+      "lasso16_symdiff_rate_vs_48": 0.05609607882854921,
+      "loadavg_at_end": [
+        1.39501953125,
+        1.43798828125,
+        0.80810546875
+      ],
+      "rss_end_mb": 696.5703125,
+      "rss_total_delta_mb": 415.44921875
+    },
+    "1000000": {
+      "target_verts": 1000000,
+      "blender": "5.3.1",
+      "numpy": "2.3.4",
+      "rss_start_mb": 281.3671875,
+      "verts": 1001000,
+      "faces": 1000000,
+      "rings": 1000,
+      "segs": 1000,
+      "mesh_build_s": 1.2513871650000965,
+      "edges": 2001000,
+      "rss_after_mesh_mb": 447.12109375,
+      "rss_mesh_delta_mb": 96.75390625,
+      "foreach_get_co_s": 0.05692134799994619,
+      "foreach_get_normal_s": 0.11264400199991087,
+      "project_s": 0.03366090699989854,
+      "lasso_points": 48,
+      "lasso_numpy_s": 0.15948984199997085,
+      "lasso_numpy_all_s": [
+        0.15326040400009333,
+        0.15948984199997085,
+        0.20013207299996338
+      ],
+      "bbox_candidates": 454358,
+      "inside_total": 305730,
+      "lasso_python_s_measured": 6.759734037000044,
+      "lasso_python_measured_on": 100000,
+      "lasso_python_extrapolated_full_candidates_s": 30.71339237583266,
+      "python_numpy_agree_on_sample": true,
+      "inside_front": 118860,
+      "inside_back": 186870,
+      "backface_false_rate_without_filter": 0.6112255912079285,
+      "region_center": [
+        0.17650630247036625,
+        0.10515394653816376,
+        0.926926323188268
+      ],
+      "region_bbox_min": [
+        -0.20963424444198608,
+        -0.31191980838775635,
+        0.33873793482780457
+      ],
+      "region_bbox_max": [
+        0.9008302092552185,
+        0.564035952091217,
+        1.0
+      ],
+      "region_mean_normal": [
+        0.18592572212219238,
+        0.11076533049345016,
+        0.9763004779815674
+      ],
+      "faces_all_inside": 117421,
+      "faces_any_inside": 119299,
+      "faces_classify_s": 0.09068465799998648,
+      "edges_all_inside": 236281,
+      "edges_any_inside": 238159,
+      "edges_classify_s": 0.4930682890000071,
+      "smooth_weight_s": 0.4577146169999651,
+      "smooth_weight_mean": 0.5657057245037995,
+      "bvh_build_s": 1.9583091160000095,
+      "rss_bvh_delta_mb": 311.25,
+      "bvh_ray_sample_n": 2000,
+      "bvh_ray_sample_s": 0.035189235000075314,
+      "bvh_ray_per_ray_us": 17.594617500037657,
+      "bvh_occluded_in_front_sample": 0,
+      "bvh_occluded_rate_front_sample": 0.0,
+      "bvh_extrapolated_all_front_s": 2.091296236054476,
+      "bvh_back_sample_n": 500,
+      "bvh_back_occluded": 500,
+      "bvh_back_occluded_rate": 1.0,
+      "kdtree_build_s": 1.13307113999997,
+      "rss_kdtree_delta_mb": 26.7421875,
+      "kdtree_find_range_0.3_s": 0.5865454290000116,
+      "kdtree_find_range_0.3_n": 83844,
+      "kdtree_find_n100_s": 0.00012644899993574654,
+      "symmetry_sample_n": 1000,
+      "symmetry_query_s": 0.005918833000009727,
+      "symmetry_mean_nearest_dist": 5.645267136552284e-20,
+      "symmetry_max_nearest_dist": 3.4535846056550523e-17,
+      "screen_grid_build_s": 0.10471457799997097,
+      "screen_grid_query_s": 0.22349720299996534,
+      "screen_grid_candidates_after_bbox": 454358,
+      "screen_grid_matches_full": true,
+      "lasso16_numpy_s": 0.07152291400007016,
+      "lasso16_inside": 294060,
+      "lasso16_symdiff_rate_vs_48": 0.05615412291891538,
+      "loadavg_at_end": [
+        1.2197265625,
+        1.39306640625,
+        0.80810546875
+      ],
+      "rss_end_mb": 1011.5390625,
+      "rss_total_delta_mb": 730.171875
+    }
+  },
+  "functional": {
+    "multi_object_scene_raycast": {
+      "grid": "41x41",
+      "hits": {
+        "front": 489,
+        "back": 125,
+        "none": 1067
+      },
+      "total_s": 0.016878925000014533,
+      "note": "后球被前球遮挡部分不会出现在命中里; scene.ray_cast 只返回最近命中"
+    },
+    "multi_object_single_bvh_back_only_hits": 489,
+    "modifier_evaluated": {
+      "base_verts": 482,
+      "evaluated_verts": 7938,
+      "evaluated_faces": 7936,
+      "eval_time_s": 0.1332732839999835,
+      "pilot_id_attr_survives": true,
+      "pilot_id_stats": {
+        "min": 0,
+        "max": 481,
+        "unique": 482
+      },
+      "vertex_group_in_eval": true,
+      "note": "细分后新顶点 pilot_id 为插值结果, 非唯一原ID; 区域映射不能只靠整数ID"
+    },
+    "modifier_displace_only": {
+      "evaluated_verts": 7938,
+      "same_count_as_subd_only": true
+    },
+    "region_saved": {
+      "count": 161,
+      "total_verts": 482
+    },
+    "region_after_move": {
+      "index_still_valid": true,
+      "mean_displacement": 0.10000002384185791
+    },
+    "region_after_topology_delete": {
+      "verts_before": 482,
+      "verts_after": 241,
+      "saved_idx_out_of_range_rate": 0.484472049689441,
+      "in_range_but_wrong_vertex_rate": 1.0,
+      "conclusion": "拓扑变化后裸索引不可信; 需 count+坐标指纹校验或持久ID属性重映射"
+    },
+    "region_view_change": {
+      "method": "存 (object, vert_indices, weights, 保存时坐标指纹)",
+      "evidence": "D-设计推断: 集合本身不依赖视角; 是否仍可见需按新视角重做背面/遮挡判定"
+    },
+    "view3d_utils_fake_context": {
+      "projected_px": [
+        1072.0677490234375,
+        614.7118530273438
+      ],
+      "expected_px": [
+        1072.0677810072737,
+        614.7118540048491
+      ],
+      "max_err_px": 3.198383615199418e-05,
+      "ray_dir_dot_to_point": 1.0000000046566129,
+      "ray_origin": [
+        -0.0,
+        0.0,
+        4.0
+      ],
+      "note": "headless 无真实 Region/RegionView3D(context.region=None); 用伪造对象核对公式与 numpy 投影一致"
+    },
+    "gpu_headless": {
+      "init_ok": false,
+      "error": "SystemError: GPU functions for drawing requires the gpu module to be initialized. See gpu.init.",
+      "note": "无显示器/GPU 时 gpu 模块不可用; GPU 深度缓冲选区方案本环境测不了(D)"
+    },
+    "grid_vs_full_small_r40": {
+      "verts": 99542,
+      "candidates": 2677,
+      "inside": 1785,
+      "full_s": 0.0021962990000474747,
+      "grid_query_s": 0.0019941259999995964,
+      "match": true
+    },
+    "grid_vs_full_medium_r150": {
+      "verts": 99542,
+      "candidates": 40752,
+      "inside": 28935,
+      "full_s": 0.0201973650000582,
+      "grid_query_s": 0.019075113999974747,
+      "match": true
+    },
+    "curvature_laplacian": {
+      "verts": 9902,
+      "time_s": 0.008534138999948482,
+      "laplacian_mag_mean": 0.000830615954913483,
+      "laplacian_mag_median": 0.00088927513425135,
+      "note": "均匀球面上 Laplacian 幅值应近似恒定(与边长平方成正比), 可作相对曲率/平滑权重依据; 绝对曲率需 cotangent 权重归一化(D,未实现)"
+    }
+  },
+  "method": "UV球半径1,虚拟相机(0,0,4) fov_y50 1920x1080,48点不规则套索半径约150px中心偏移(90,60);每档独立进程;耗时中位数(3次)除注明外",
+  "environment": "headless无GPU, AMD EPYC 9D64, 4核可见, 与其他任务共享CPU(loadavg约1.3), 数字为本机实测非独占"
+}

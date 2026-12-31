@@ -1,0 +1,134 @@
+{
+ "10000": {
+  "affected": 692,
+  "snapshot_bytes": 13840,
+  "steps": {
+   "raise": {
+    "amp": 0.1,
+    "ms": 0.162
+   },
+   "again": {
+    "amp": 0.2,
+    "ms": 0.117
+   },
+   "halve_last": {
+    "amp": 0.15,
+    "ms": 0.073
+   },
+   "restore": {
+    "amp": 0.0,
+    "ms": 0.062
+   }
+  },
+  "restore_max_err": 0.0,
+  "apply_attribute_path": {
+   "median_ms": 0.058,
+   "min_ms": 0.052,
+   "max_ms": 0.46
+  },
+  "view_layer_update_after_apply": {
+   "median_ms": 0.003,
+   "min_ms": 0.003,
+   "max_ms": 0.124
+  }
+ },
+ "99856": {
+  "affected": 7004,
+  "snapshot_bytes": 140080,
+  "steps": {
+   "raise": {
+    "amp": 0.1,
+    "ms": 0.582
+   },
+   "again": {
+    "amp": 0.2,
+    "ms": 0.534
+   },
+   "halve_last": {
+    "amp": 0.15,
+    "ms": 0.468
+   },
+   "restore": {
+    "amp": 0.0,
+    "ms": 0.436
+   }
+  },
+  "restore_max_err": 0.0,
+  "apply_attribute_path": {
+   "median_ms": 0.41,
+   "min_ms": 0.388,
+   "max_ms": 0.452
+  },
+  "view_layer_update_after_apply": {
+   "median_ms": 0.003,
+   "min_ms": 0.003,
+   "max_ms": 0.292
+  }
+ },
+ "499849": {
+  "affected": 35197,
+  "snapshot_bytes": 703940,
+  "steps": {
+   "raise": {
+    "amp": 0.1,
+    "ms": 4.364
+   },
+   "again": {
+    "amp": 0.2,
+    "ms": 2.26
+   },
+   "halve_last": {
+    "amp": 0.15,
+    "ms": 2.299
+   },
+   "restore": {
+    "amp": 0.0,
+    "ms": 2.081
+   }
+  },
+  "restore_max_err": 0.0,
+  "apply_attribute_path": {
+   "median_ms": 2.136,
+   "min_ms": 2.052,
+   "max_ms": 3.146
+  },
+  "view_layer_update_after_apply": {
+   "median_ms": 0.005,
+   "min_ms": 0.005,
+   "max_ms": 0.605
+  }
+ },
+ "1000000": {
+  "affected": 70536,
+  "snapshot_bytes": 1410720,
+  "steps": {
+   "raise": {
+    "amp": 0.1,
+    "ms": 7.549
+   },
+   "again": {
+    "amp": 0.2,
+    "ms": 4.832
+   },
+   "halve_last": {
+    "amp": 0.15,
+    "ms": 4.845
+   },
+   "restore": {
+    "amp": 0.0,
+    "ms": 4.81
+   }
+  },
+  "restore_max_err": 0.0,
+  "apply_attribute_path": {
+   "median_ms": 4.746,
+   "min_ms": 4.613,
+   "max_ms": 5.085
+  },
+  "view_layer_update_after_apply": {
+   "median_ms": 0.003,
+   "min_ms": 0.003,
+   "max_ms": 0.835
+  }
+ }
+}

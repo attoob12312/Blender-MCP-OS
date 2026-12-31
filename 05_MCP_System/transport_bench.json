@@ -1,0 +1,121 @@
+{
+  "experiment": "local transport round-trip echo, JSON-RPC-shaped payload",
+  "evidence_level": "A",
+  "python": "3.12.3",
+  "platform": "linux",
+  "note": "loopback only; echo server returns payload unchanged; no Blender, no LLM",
+  "tcp_newline": {
+    "200": {
+      "n": 1000,
+      "median_ms": 0.0582,
+      "p95_ms": 0.1417,
+      "min_ms": 0.0427,
+      "mean_ms": 0.2013
+    },
+    "10240": {
+      "n": 500,
+      "median_ms": 0.0852,
+      "p95_ms": 0.1149,
+      "min_ms": 0.0694,
+      "mean_ms": 0.2112
+    },
+    "102400": {
+      "n": 200,
+      "median_ms": 0.4464,
+      "p95_ms": 1.5144,
+      "min_ms": 0.268,
+      "mean_ms": 1.4824
+    }
+  },
+  "tcp_length_prefix": {
+    "200": {
+      "n": 1000,
+      "median_ms": 0.0651,
+      "p95_ms": 0.0866,
+      "min_ms": 0.0519,
+      "mean_ms": 0.1968
+    },
+    "10240": {
+      "n": 500,
+      "median_ms": 0.0803,
+      "p95_ms": 0.3092,
+      "min_ms": 0.0655,
+      "mean_ms": 0.2564
+    },
+    "102400": {
+      "n": 200,
+      "median_ms": 0.3367,
+      "p95_ms": 2.9905,
+      "min_ms": 0.1637,
+      "mean_ms": 1.5944
+    }
+  },
+  "unix_socket_newline": {
+    "200": {
+      "n": 1000,
+      "median_ms": 0.0431,
+      "p95_ms": 0.0682,
+      "min_ms": 0.0349,
+      "mean_ms": 0.1256
+    },
+    "10240": {
+      "n": 500,
+      "median_ms": 0.0693,
+      "p95_ms": 0.4258,
+      "min_ms": 0.0615,
+      "mean_ms": 0.2463
+    },
+    "102400": {
+      "n": 200,
+      "median_ms": 0.411,
+      "p95_ms": 0.9613,
+      "min_ms": 0.3369,
+      "mean_ms": 1.1224
+    }
+  },
+  "stdio_subprocess_newline": {
+    "200": {
+      "n": 1000,
+      "median_ms": 0.0261,
+      "p95_ms": 0.0393,
+      "min_ms": 0.0246,
+      "mean_ms": 0.0951
+    },
+    "10240": {
+      "n": 500,
+      "median_ms": 0.0728,
+      "p95_ms": 0.1174,
+      "min_ms": 0.0571,
+      "mean_ms": 0.2047
+    },
+    "102400": {
+      "n": 200,
+      "median_ms": 0.5585,
+      "p95_ms": 0.7831,
+      "min_ms": 0.4304,
+      "mean_ms": 1.1542
+    }
+  },
+  "json_codec": {
+    "200": {
+      "loads_ms_per_msg": 0.0053,
+      "dumps_ms_per_msg": 0.0057,
+      "n": 2000
+    },
+    "10240": {
+      "loads_ms_per_msg": 0.0541,
+      "dumps_ms_per_msg": 0.0977,
+      "n": 2000
+    },
+    "102400": {
+      "loads_ms_per_msg": 0.8568,
+      "dumps_ms_per_msg": 0.5472,
+      "n": 200
+    },
+    "1048576": {
+      "loads_ms_per_msg": 11.5444,
+      "dumps_ms_per_msg": 14.9877,
+      "n": 200
+    }
+  }
+}

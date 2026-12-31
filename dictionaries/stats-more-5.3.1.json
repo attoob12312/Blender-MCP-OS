@@ -1,0 +1,33 @@
+{
+ "node_recursive_subclasses": 5,
+ "node_subclass_sample": [
+  "CompositorNode",
+  "GeometryNode",
+  "NodeInternal",
+  "ShaderNode",
+  "TextureNode"
+ ],
+ "modifier_recursive_subclasses": 83,
+ "constraint_recursive_subclasses": 29,
+ "rna_property_slots_total_across_types": 74561,
+ "types_with_properties": 3940,
+ "enum_items_total_across_types": 2048136,
+ "bundled_addon_modules_visible": 13,
+ "addon_sample": [
+  "bl_pkg",
+  "cycles",
+  "hydra_storm",
+  "io_anim_bvh",
+  "io_curve_svg",
+  "io_mesh_uv_layout",
+  "io_scene_fbx",
+  "io_scene_gltf2",
+  "node_wrangler",
+  "pose_library",
+  "rigify",
+  "ui_translate",
+  "viewport_vr_preview"
+ ],
+ "keymap_items_total_all_keyconfigs": 25,
+ "keymaps_total": 217
+}

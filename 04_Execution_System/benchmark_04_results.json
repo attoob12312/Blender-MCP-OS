@@ -1,0 +1,573 @@
+{
+ "blender": "5.3.1",
+ "python": "3.13.13",
+ "background": true,
+ "tests": {
+  "continuous_fraction_region_r0.3": {
+   "100x100": {
+    "verts": 10000,
+    "faces": 9801,
+    "affected": 692,
+    "affected_pct": 6.92,
+    "create_grid_ms": 14.9,
+    "capture_snapshot_ms": 0.677,
+    "snapshot_bytes": 13840,
+    "full_coords_bytes": 120000,
+    "snapshot_vs_full_pct": 11.53,
+    "steps": {
+     "raise_0.1": {
+      "amplitude": 0.1,
+      "ms": 1.956
+     },
+     "raise_again_0.1": {
+      "amplitude": 0.2,
+      "ms": 1.949
+     },
+     "halve_last": {
+      "amplitude": 0.15000000000000002,
+      "ms": 1.837
+     },
+     "restore": {
+      "amplitude": 0.0,
+      "ms": 2.31
+     }
+    },
+    "restore_max_err": 0.0,
+    "apply_foreach": {
+     "median_ms": 1.97,
+     "min_ms": 1.774,
+     "max_ms": 59.06,
+     "reps": 9
+    },
+    "depsgraph_update_first": {
+     "median_ms": 0.214,
+     "min_ms": 0.214,
+     "max_ms": 0.214,
+     "reps": 1
+    },
+    "depsgraph_update_after_tag": {
+     "median_ms": 0.003,
+     "min_ms": 0.003,
+     "max_ms": 0.075,
+     "reps": 5
+    },
+    "depsgraph_update_clean_repeat": {
+     "median_ms": 0.003,
+     "min_ms": 0.003,
+     "max_ms": 0.004,
+     "reps": 5
+    },
+    "evaluated_get": {
+     "median_ms": 0.005,
+     "min_ms": 0.004,
+     "max_ms": 0.02,
+     "reps": 5
+    },
+    "per_vertex_loop_write": {
+     "median_ms": 1.659,
+     "min_ms": 1.635,
+     "max_ms": 2.476,
+     "reps": 3
+    },
+    "rss_mb_peak_so_far": 300.4
+   },
+   "316x316": {
+    "verts": 99856,
+    "faces": 99225,
+    "affected": 7004,
+    "affected_pct": 7.01,
+    "create_grid_ms": 428.5,
+    "capture_snapshot_ms": 6.654,
+    "snapshot_bytes": 140080,
+    "full_coords_bytes": 1198272,
+    "snapshot_vs_full_pct": 11.69,
+    "steps": {
+     "raise_0.1": {
+      "amplitude": 0.1,
+      "ms": 67.437
+     },
+     "raise_again_0.1": {
+      "amplitude": 0.2,
+      "ms": 24.184
+     },
+     "halve_last": {
+      "amplitude": 0.15000000000000002,
+      "ms": 86.321
+     },
+     "restore": {
+      "amplitude": 0.0,
+      "ms": 86.626
+     }
+    },
+    "restore_max_err": 0.0,
+    "apply_foreach": {
+     "median_ms": 76.62,
+     "min_ms": 17.788,
+     "max_ms": 108.739,
+     "reps": 9
+    },
+    "depsgraph_update_first": {
+     "median_ms": 0.471,
+     "min_ms": 0.471,
+     "max_ms": 0.471,
+     "reps": 1
+    },
+    "depsgraph_update_after_tag": {
+     "median_ms": 0.004,
+     "min_ms": 0.003,
+     "max_ms": 0.476,
+     "reps": 5
+    },
+    "depsgraph_update_clean_repeat": {
+     "median_ms": 0.003,
+     "min_ms": 0.003,
+     "max_ms": 0.004,
+     "reps": 5
+    },
+    "evaluated_get": {
+     "median_ms": 0.004,
+     "min_ms": 0.004,
+     "max_ms": 0.05,
+     "reps": 5
+    },
+    "per_vertex_loop_write": {
+     "median_ms": 86.031,
+     "min_ms": 18.194,
+     "max_ms": 96.915,
+     "reps": 3
+    },
+    "rss_mb_peak_so_far": 395.5
+   },
+   "707x707": {
+    "verts": 499849,
+    "faces": 498436,
+    "affected": 35197,
+    "affected_pct": 7.04,
+    "create_grid_ms": 3006.6,
+    "capture_snapshot_ms": 196.338,
+    "snapshot_bytes": 703940,
+    "full_coords_bytes": 5998188,
+    "snapshot_vs_full_pct": 11.74,
+    "steps": {
+     "raise_0.1": {
+      "amplitude": 0.1,
+      "ms": 482.861
+     },
+     "raise_again_0.1": {
+      "amplitude": 0.2,
+      "ms": 295.836
+     },
+     "halve_last": {
+      "amplitude": 0.15000000000000002,
+      "ms": 295.569
+     },
+     "restore": {
+      "amplitude": 0.0,
+      "ms": 226.937
+     }
+    },
+    "restore_max_err": 0.0,
+    "apply_foreach": {
+     "median_ms": 202.037,
+     "min_ms": 154.002,
+     "max_ms": 281.499,
+     "reps": 9
+    },
+    "depsgraph_update_first": {
+     "median_ms": 1.269,
+     "min_ms": 1.269,
+     "max_ms": 1.269,
+     "reps": 1
+    },
+    "depsgraph_update_after_tag": {
+     "median_ms": 0.004,
+     "min_ms": 0.003,
+     "max_ms": 0.847,
+     "reps": 5
+    },
+    "depsgraph_update_clean_repeat": {
+     "median_ms": 0.003,
+     "min_ms": 0.003,
+     "max_ms": 0.004,
+     "reps": 5
+    },
+    "evaluated_get": {
+     "median_ms": 0.004,
+     "min_ms": 0.004,
+     "max_ms": 0.032,
+     "reps": 5
+    },
+    "per_vertex_loop_write": {
+     "median_ms": 278.483,
+     "min_ms": 220.071,
+     "max_ms": 303.409,
+     "reps": 3
+    },
+    "rss_mb_peak_so_far": 811.9
+   },
+   "1000x1000": {
+    "verts": 1000000,
+    "faces": 998001,
+    "affected": 70536,
+    "affected_pct": 7.05,
+    "create_grid_ms": 7602.9,
+    "capture_snapshot_ms": 114.903,
+    "snapshot_bytes": 1410720,
+    "full_coords_bytes": 12000000,
+    "snapshot_vs_full_pct": 11.76,
+    "steps": {
+     "raise_0.1": {
+      "amplitude": 0.1,
+      "ms": 292.454
+     },
+     "raise_again_0.1": {
+      "amplitude": 0.2,
+      "ms": 288.102
+     },
+     "halve_last": {
+      "amplitude": 0.15000000000000002,
+      "ms": 297.155
+     },
+     "restore": {
+      "amplitude": 0.0,
+      "ms": 303.447
+     }
+    },
+    "restore_max_err": 0.0,
+    "apply_foreach": {
+     "median_ms": 419.345,
+     "min_ms": 337.252,
+     "max_ms": 503.383,
+     "reps": 9
+    },
+    "depsgraph_update_first": {
+     "median_ms": 0.98,
+     "min_ms": 0.98,
+     "max_ms": 0.98,
+     "reps": 1
+    },
+    "depsgraph_update_after_tag": {
+     "median_ms": 0.006,
+     "min_ms": 0.005,
+     "max_ms": 1.385,
+     "reps": 5
+    },
+    "depsgraph_update_clean_repeat": {
+     "median_ms": 0.005,
+     "min_ms": 0.005,
+     "max_ms": 0.006,
+     "reps": 5
+    },
+    "evaluated_get": {
+     "median_ms": 0.007,
+     "min_ms": 0.007,
+     "max_ms": 0.041,
+     "reps": 5
+    },
+    "per_vertex_loop_write": {
+     "median_ms": 394.802,
+     "min_ms": 328.402,
+     "max_ms": 464.384,
+     "reps": 3
+    },
+    "rss_mb_peak_so_far": 1310.3
+   }
+  },
+  "continuous_fixed_small_region": {
+   "100x100": {
+    "verts": 10000,
+    "faces": 9801,
+    "affected": 4,
+    "affected_pct": 0.04,
+    "create_grid_ms": 47.1,
+    "capture_snapshot_ms": 0.626,
+    "snapshot_bytes": 80,
+    "full_coords_bytes": 120000,
+    "snapshot_vs_full_pct": 0.07,
+    "steps": {
+     "raise_0.1": {
+      "amplitude": 0.1,
+      "ms": 1.879
+     },
+     "raise_again_0.1": {
+      "amplitude": 0.2,
+      "ms": 2.102
+     },
+     "halve_last": {
+      "amplitude": 0.15000000000000002,
+      "ms": 1.937
+     },
+     "restore": {
+      "amplitude": 0.0,
+      "ms": 1.889
+     }
+    },
+    "restore_max_err": 0.0,
+    "apply_foreach": {
+     "median_ms": 1.921,
+     "min_ms": 1.764,
+     "max_ms": 52.216,
+     "reps": 9
+    },
+    "depsgraph_update_first": {
+     "median_ms": 0.207,
+     "min_ms": 0.207,
+     "max_ms": 0.207,
+     "reps": 1
+    },
+    "depsgraph_update_after_tag": {
+     "median_ms": 0.003,
+     "min_ms": 0.003,
+     "max_ms": 0.143,
+     "reps": 5
+    },
+    "depsgraph_update_clean_repeat": {
+     "median_ms": 0.003,
+     "min_ms": 0.003,
+     "max_ms": 0.003,
+     "reps": 5
+    },
+    "evaluated_get": {
+     "median_ms": 0.004,
+     "min_ms": 0.004,
+     "max_ms": 0.019,
+     "reps": 5
+    },
+    "per_vertex_loop_write": {
+     "median_ms": 0.013,
+     "min_ms": 0.011,
+     "max_ms": 0.067,
+     "reps": 3
+    },
+    "rss_mb_peak_so_far": 1310.3
+   },
+   "1000x1000": {
+    "verts": 1000000,
+    "faces": 998001,
+    "affected": 316,
+    "affected_pct": 0.03,
+    "create_grid_ms": 6020.1,
+    "capture_snapshot_ms": 178.591,
+    "snapshot_bytes": 6320,
+    "full_coords_bytes": 12000000,
+    "snapshot_vs_full_pct": 0.05,
+    "steps": {
+     "raise_0.1": {
+      "amplitude": 0.1,
+      "ms": 333.64
+     },
+     "raise_again_0.1": {
+      "amplitude": 0.2,
+      "ms": 372.982
+     },
+     "halve_last": {
+      "amplitude": 0.15000000000000002,
+      "ms": 336.964
+     },
+     "restore": {
+      "amplitude": 0.0,
+      "ms": 268.314
+     }
+    },
+    "restore_max_err": 0.0,
+    "apply_foreach": {
+     "median_ms": 395.959,
+     "min_ms": 252.244,
+     "max_ms": 560.327,
+     "reps": 9
+    },
+    "depsgraph_update_first": {
+     "median_ms": 1.347,
+     "min_ms": 1.347,
+     "max_ms": 1.347,
+     "reps": 1
+    },
+    "depsgraph_update_after_tag": {
+     "median_ms": 0.005,
+     "min_ms": 0.005,
+     "max_ms": 1.228,
+     "reps": 5
+    },
+    "depsgraph_update_clean_repeat": {
+     "median_ms": 0.005,
+     "min_ms": 0.005,
+     "max_ms": 0.006,
+     "reps": 5
+    },
+    "evaluated_get": {
+     "median_ms": 0.006,
+     "min_ms": 0.006,
+     "max_ms": 0.038,
+     "reps": 5
+    },
+    "per_vertex_loop_write": {
+     "median_ms": 0.773,
+     "min_ms": 0.754,
+     "max_ms": 2.618,
+     "reps": 3
+    },
+    "rss_mb_peak_so_far": 1310.3
+   }
+  },
+  "timers_headless": {
+   "is_registered_after_register": true,
+   "fired_during_0.3s_sleep_in_script": 0,
+   "note": "background 模式无窗口事件循环驱动 timers；GUI 行为本环境测不了"
+  },
+  "modal_headless": {
+   "invoke_result": "{'PASS_THROUGH'}",
+   "context_window_is_none": false,
+   "context_area_is_none": true
+  },
+  "queue_coalesce_10000": {
+   "submit_from_worker_thread_ms": 18.37,
+   "drain_ms": 0.049,
+   "executed": [
+    9999
+   ],
+   "stats": {
+    "submitted": 10000,
+    "executed": 1,
+    "coalesced": 9999,
+    "stale_dropped": 0,
+    "errors": 0
+   }
+  },
+  "queue_interrupt": {
+   "ran": [
+    "new"
+   ],
+   "stats": {
+    "submitted": 51,
+    "executed": 1,
+    "coalesced": 0,
+    "stale_dropped": 50,
+    "errors": 0
+   }
+  },
+  "queue_exception_isolation": {
+   "order": [
+    1,
+    3
+   ],
+   "stats": {
+    "submitted": 3,
+    "executed": 2,
+    "coalesced": 0,
+    "stale_dropped": 0,
+    "errors": 1
+   }
+  },
+  "queue_empty_drain": {
+   "per_call_us": 4.99,
+   "note": "空闲轮询单次成本；乘以轮询频率即空闲 CPU 增量估算（推断 D）"
+  },
+  "queue_budget_slice": {
+   "done_in_one_tick": 8,
+   "has_more": true,
+   "tick_ms": 8.79
+  },
+  "undo_background_100k": {
+   "undo_before_any_push_error": "RuntimeError('Operator bpy.ops.ed.undo.poll() Undo disabled at startup in background-mode (call `ed.undo_push()` to explicitly initialize the undo-system)')",
+   "push_initial": {
+    "median_ms": 4.226,
+    "min_ms": 2.866,
+    "max_ms": 80.777,
+    "reps": 3
+   },
+   "amplitude_before_undo": 0.15000000000000002,
+   "push_after_edits": {
+    "median_ms": 68.335,
+    "min_ms": 68.335,
+    "max_ms": 68.335,
+    "reps": 1
+   },
+   "undo_1": {
+    "result": "{'FINISHED'}",
+    "z_max_after": 0.0
+   },
+   "undo_2": {
+    "result": "{'FINISHED'}",
+    "z_max_after": 0.0
+   },
+   "redo": "{'FINISHED'}",
+   "z_max_after_redo": 0.0,
+   "verts": 99856
+  },
+  "operator_undo_option_background": {
+   "call": "{'FINISHED'}",
+   "z_after_call": 1.0,
+   "undo": "{'FINISHED'}",
+   "z_after_undo": 1.0,
+   "z_before": 0.0
+  },
+  "handlers": {
+   "after_clean_update": {
+    "pre": 0,
+    "post": 0
+   },
+   "after_tagged_update": {
+    "pre": 1,
+    "post": 1
+   }
+  },
+  "displace_modifier_preview_100k": {
+   "verts": 99856,
+   "affected": 7004,
+   "vertex_group_add_loop_ms": 193.4,
+   "set_strength_plus_eval": {
+    "median_ms": 2.02,
+    "min_ms": 1.038,
+    "max_ms": 61.777,
+    "reps": 5
+   },
+   "note": "非破坏预览：原网格不动，改 strength 即参数重放；代价是每次 depsgraph 求值"
+  },
+  "code_recompile_vs_cached": {
+   "compile_each_time": {
+    "median_ms": 6.343,
+    "min_ms": 3.787,
+    "max_ms": 62.619,
+    "reps": 20
+   },
+   "exec_cached_code_object": {
+    "median_ms": 66.906,
+    "min_ms": 66.906,
+    "max_ms": 66.906,
+    "reps": 1
+   },
+   "exec_precompiled": {
+    "median_ms": 0.044,
+    "min_ms": 0.042,
+    "max_ms": 0.339,
+    "reps": 20
+   }
+  },
+  "orphans_purge": {
+   "meshes_before": 1,
+   "created": 200,
+   "purge_result": "200",
+   "ms": 1.25,
+   "meshes_after": 1
+  },
+  "gc": {
+   "counts": [
+    12,
+    0,
+    0
+   ],
+   "thresholds": [
+    2000,
+    10,
+    10
+   ],
+   "collect_ms": {
+    "median_ms": 80.339,
+    "min_ms": 27.059,
+    "max_ms": 84.336,
+    "reps": 3
+   }
+  }
+ },
+ "rss_mb_peak": 1310.3
+}
