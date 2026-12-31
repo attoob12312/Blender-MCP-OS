@@ -3,15 +3,15 @@ import json, sys, time, uuid
 from pathlib import Path
 
 folder=Path.home()/'.bmos01'
-commands=['status','up','down','again','half','reset']
-tool=dict(name='bmos',description='Read saved point count or adjust the circled mesh along world Z. Half halves last step. Reset restores baseline.',
-          inputSchema=dict(type='object',properties={'cmd':dict(type='string',enum=commands)},required=['cmd'],additionalProperties=False))
+commands=['status','up','down','again','half','reset','find','subsurf','cube','plane','uv_sphere','ico_sphere','cylinder','cone','circle']
+tool=dict(name='bmos',description='find: query operator names. subsurf: active mesh viewport level 1-4. Primitives: value=size for cube/plane, radius otherwise, Blender units. up/down/again/half/reset: circled region.',
+          inputSchema=dict(type='object',properties={'query':dict(type='string',maxLength=80),'value':dict(type='number'),'cmd':dict(type='string',enum=commands)},required=['cmd'],additionalProperties=False))
 
-def call(cmd):
+def call(cmd,query="",value=None):
     if cmd not in commands or not folder.is_dir(): raise ValueError('Check command and enable MCP in BMOS')
     token=uuid.uuid4().hex
     tmp=folder/(token+'.tmp')
-    tmp.write_text(json.dumps(dict(id=token,cmd=cmd,time=time.time())))
+    tmp.write_text(json.dumps(dict(id=token,cmd=cmd,query=query,value=value,time=time.time())))
     tmp.replace(folder/'request')
     until=time.monotonic()+3
     while time.monotonic()<until:
@@ -24,14 +24,14 @@ def call(cmd):
 def respond(r):
     method=r.get('method')
     if method=='initialize':
-        return dict(protocolVersion='2025-06-18',capabilities={'tools':{}},serverInfo=dict(name='BMOS',version='0.1.0'))
+        return dict(protocolVersion='2025-06-18',capabilities={'tools':{}},serverInfo=dict(name='BMOS',version='0.3.0'))
     if method=='ping': return {}
     if method=='tools/list': return {'tools':[tool]}
     if method=='tools/call':
         try:
             args=r['params']
             if args['name']!='bmos': raise ValueError('Unknown tool')
-            result=call(args['arguments']['cmd'])
+            result=call(**args['arguments'])
             return dict(content=[dict(type='text',text=json.dumps(result,ensure_ascii=False))],isError=not result.get('ok',True))
         except Exception as e:
             return dict(content=[dict(type='text',text=str(e))],isError=True)
