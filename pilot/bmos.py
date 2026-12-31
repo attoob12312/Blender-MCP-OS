@@ -1,6 +1,63 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-bl_info = dict(name="BMOS • Blender Pilot", author="BMOS", version=(0,1,0),
+bl_info = dict(name="BMOS • Blender Pilot", author="BMOS", version=(0,2,0),
                blender=(4,3,0), category="3D View", location="3D View • Ctrl Alt Space")
+import sys
+
+def ai_request(cfg, text, key):
+    import json, urllib.request as url
+    from urllib.parse import urlsplit
+    from urllib.error import HTTPError
+
+    class NoRedirect(url.HTTPRedirectHandler):
+        def redirect_request(self,*args):
+            return None
+
+    opener=url.build_opener(url.ProxyHandler({}),NoRedirect())
+    def send(base,path,payload=None):
+        u=urlsplit(base)
+        local=u.hostname in ('localhost','127.0.0.1','::1')
+        if not (u.scheme=='https' or (local and u.scheme=='http')) or not u.hostname or u.username or u.query or u.fragment:
+            raise ValueError('请填写本机 HTTP 或 HTTPS 接口根地址')
+        headers={'Content-Type':'application/json'}
+        if key: headers['Authorization']='Bearer '+key
+        body=json.dumps(payload).encode() if payload else None
+        req=url.Request(base.rstrip('/')+path,body,headers)
+        with opener.open(req,timeout=25 if body else 3) as response:
+            return json.loads(response.read(1048576))
+
+    if cfg['mode']=='LOCAL':
+        key=''
+        for base in ['http://127.0.0.1:11434/v1','http://127.0.0.1:1234/v1']:
+            try:
+                models=send(base,'/models')['data']
+                model=next(m['id'] for m in models if not any(t in m['id'].lower() for t in ['embed','rerank']))
+                break
+            except Exception:
+                continue
+        else: return {'error':'没找到模型，请启动 Ollama 或 LM Studio 本地服务'}
+    else:
+        base,model=cfg['base'],cfg['model']
+        if not model: return {'error':'请填写模型 ID'}
+    system=('将圈选区域的编辑要求归类，仅返回一个英文词。up 沿世界Z轴向上一步，down 向下一步，'
+            'again 重复上次，half 上次位移减半，reset 恢复圈选初始位置。'
+            '其他任务、问题、否定、歧义、指定距离或组合操作一律 unknown。')
+    payload=dict(model=model,stream=False,messages=[dict(role='system',content=system),
+                 dict(role='user',content=text or '往上抬一步')])
+    try:
+        out=send(base,'/chat/completions',payload)
+    except HTTPError as e:
+        return {'error':'HTTP %s · 请检查密钥、模型和地址'%e.code}
+    cmd=out['choices'][0]['message']['content'].strip().lower()
+    if not text and cmd!='up': return {'error':'模型未通过指令测试，请换用对话模型'}
+    return dict(cmd=cmd,model=model,base=base)
+
+if __name__=='__main__' and '--bmos-worker' in sys.argv:
+    import json
+    try: result=ai_request(*json.load(sys.stdin.buffer))
+    except Exception: result={'error':'连接失败，请检查服务、地址和网络'}
+    print(json.dumps(result))
+    sys.exit(0)
+
 import bpy, blf, gpu, numpy as np
 from gpu_extras.batch import batch_for_shader
 from bpy_extras import view3d_utils as vu
@@ -90,6 +147,7 @@ def pick(c,o,path):
     return ids
 
 def remember(o,ids):
+    if job: stop_ai()
     check(len(ids)>0,'未圈中可见顶点')
     a=coords(o.data)
     step=max(o.dimensions.length*0.01,1e-6)
@@ -151,7 +209,121 @@ class BMOS_OT_change(bpy.types.Operator):
             return {'CANCELLED'}
 
 def run(cmd):
+    if job: stop_ai()
     return 'FINISHED' in bpy.ops.bmos.change(cmd=cmd)
+
+import subprocess, shutil, os
+
+ai={}
+job={}
+settings_file=folder/'ai.json'
+
+def saved():
+    try:
+        cfg=json.loads(settings_file.read_text(encoding='utf8'))
+        if cfg.get('mode') in ('LOCAL','CUSTOM') and all(isinstance(cfg.get(k),str) for k in ('base','model')):
+            return cfg
+    except Exception: pass
+    return dict(mode='LOCAL',base='',model='')
+
+def stop_ai():
+    if bpy.app.timers.is_registered(collect): bpy.app.timers.unregister(collect)
+    proc=job.get('proc')
+    if proc:
+        if proc.poll() is None: proc.kill()
+        proc.communicate()
+    job.clear()
+
+def start_ai(cfg,text='',key=''):
+    if job:
+        note('AI 忙，可输入「取消」')
+        return
+    if text and not state.get('patch'):
+        note('请先在模型上右键画圈')
+        return
+    exe=Path(sys.prefix)/('bin/python.exe' if os.name=='nt' else 'bin/python%d.%d'%sys.version_info[:2])
+    if not exe.is_file(): exe=shutil.which('python3') or shutil.which('python')
+    if not exe:
+        note('未找到 Python，仍可离线操作')
+        return
+    try:
+        proc=subprocess.Popen([str(exe),'-I',str(Path(__file__).resolve()),'--bmos-worker'],
+             stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=subprocess.DEVNULL,
+             creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0))
+        job.update(proc=proc,patch=state.get('patch'),area=state.get('area'),deadline=time.monotonic()+35,
+                   cfg=cfg,key=key,text=text)
+        proc.stdin.write(json.dumps([cfg,text,key],ensure_ascii=False).encode('utf8'))
+        proc.stdin.close()
+        proc.stdin=None
+        bpy.app.timers.register(collect,first_interval=.08)
+        note('AI 正在理解…' if text else '正在测试连接…')
+    except Exception:
+        stop_ai()
+        note('AI 启动失败，仍可离线操作')
+
+def collect():
+    if not job: return None
+    proc=job['proc']
+    if proc.poll() is None:
+        if time.monotonic()<job['deadline']: return .08
+        proc.kill()
+        proc.communicate()
+        job.clear()
+        note('AI 超时，仍可离线操作')
+        return None
+    j=job.copy()
+    job.clear()
+    try:
+        data=json.loads(proc.communicate()[0])
+        if 'error' in data:
+            note(data['error'])
+        elif not j['text']:
+            ai.update(cfg=j['cfg'],key=j['key'],model=data['model'])
+            try:
+                folder.mkdir(mode=0o700,exist_ok=True)
+                settings_file.write_text(json.dumps(j['cfg']),encoding='utf8')
+            except OSError: note('设置只在本次会话生效')
+            note('AI 已连接 · '+data['model'][:30])
+        elif j['patch'] is not state.get('patch') or j['area']!=state.get('area') or not any(
+             a.as_pointer()==j['area'] for a in getattr(bpy.context.screen,'areas',())):
+            note('目标已改变，忽略旧回复')
+        elif data['cmd'] in {'up','down','again','half','reset'}:
+            run(data['cmd'])
+        else: note('暂不支持该操作，模型未改动')
+    except Exception:
+        note('AI 回复无效，仍可离线操作')
+    return None
+
+class BMOS_OT_connect(bpy.types.Operator):
+    bl_idname='bmos.connect'
+    bl_label='连接 AI'
+    mode:bpy.props.EnumProperty(items=[('LOCAL','自动找本机模型',''),('CUSTOM','自定义接口','')])
+    base:bpy.props.StringProperty(name='地址',maxlen=256)
+    model:bpy.props.StringProperty(name='模型 ID',maxlen=128)
+    token:bpy.props.StringProperty(name='密钥',subtype='PASSWORD',options={'SKIP_SAVE','HIDDEN'},maxlen=512)
+    def invoke(self,c,e):
+        cfg=saved()
+        self.mode,self.base,self.model,self.token=cfg['mode'],cfg['base'],cfg['model'],''
+        return c.window_manager.invoke_props_dialog(self,width=390,confirm_text='测试并连接')
+    def draw(self,c):
+        ui=self.layout
+        ui.prop(self,'mode',expand=True)
+        if self.mode=='CUSTOM':
+            for field in ('base','model','token'): ui.prop(self,field)
+            ui.label(text='兼容 Chat Completions，地址通常以 /v1 结尾')
+            ui.label(text='仅向该服务发送陌生指令，密钥本次有效')
+        else:
+            ui.label(text='自动查找 Ollama 或 LM Studio，需已启动服务')
+        ui.label(text='输入「断开AI」回到离线模式')
+    def execute(self,c):
+        cfg=dict(mode=self.mode,base=self.base.strip() if self.mode=='CUSTOM' else '',
+                 model=self.model.strip() if self.mode=='CUSTOM' else '')
+        secret=self.token.strip() if self.mode=='CUSTOM' else ''
+        self.token=''
+        stop_ai()
+        ai.clear()
+        start_ai(cfg,key=secret)
+        return {'FINISHED'}
 
 class BMOS_OT_input(bpy.types.Operator):
     bl_idname='bmos.input'
@@ -166,11 +338,21 @@ class BMOS_OT_input(bpy.types.Operator):
         row.prop(self,'prompt',text='')
     def execute(self,c):
         s=re.sub(r'[，。！？\s]','',self.prompt.lower())
-        if s in aliases: run(aliases[s])
+        if not s: return {'CANCELLED'}
+        if s in ('连接ai','设置ai'):
+            bpy.ops.bmos.connect('INVOKE_DEFAULT')
+        elif s in ('取消','断开ai'):
+            stop_ai()
+            if s=='断开ai':
+                ai.clear()
+                settings_file.unlink(missing_ok=True)
+            note('已断开 AI' if s=='断开ai' else '已取消等待')
+        elif s in aliases: run(aliases[s])
         elif s in ('打开工具栏','关闭工具栏'):
             c.space_data.show_region_toolbar=s.startswith('打开')
         elif s in ('开启mcp','关闭mcp'):
             bridge(s.startswith('开启'))
+        elif ai: start_ai(ai['cfg'],self.prompt.strip(),ai['key'])
         else: note('可用：抬高、降低、再来一次、减半、恢复')
         return {'FINISHED'}
 
@@ -217,7 +399,9 @@ class BMOS_OT_click(bpy.types.Operator):
         if not active(c) or (e.type=='LEFTMOUSE' and not
            (x<=e.mouse_region_x<=x+w and y<=e.mouse_region_y<=y+38)):
             return {'PASS_THROUGH'}
-        bpy.ops.bmos.input('INVOKE_DEFAULT')
+        if e.type=='LEFTMOUSE' and e.mouse_region_x>=x+w-106:
+            bpy.ops.bmos.connect('INVOKE_DEFAULT')
+        else: bpy.ops.bmos.input('INVOKE_DEFAULT')
         return {'FINISHED'}
 
 def draw():
@@ -239,7 +423,9 @@ def draw():
     gpu.state.blend_set('ALPHA')
     try:
         paint('TRI_FAN',[(x,y),(x+w,y),(x+w,y+38),(x,y+38)],orange)
-        label(x+14,y+12,'BMOS   /   输入指令     ·     右键画圈     ·     Ctrl Enter',(.05,.02,.01,1))
+        paint('TRI_FAN',[(x+w-106,y+3),(x+w-3,y+3),(x+w-3,y+35),(x+w-106,y+35)],(.12,.05,.02,1))
+        label(x+14,y+12,'输入指令   ·   右键画圈' if w>290 else '输入',(.05,.02,.01,1))
+        label(x+w-90,y+12,'等待中…' if job else ('AI 已连接' if ai else '连接 AI'),(1,.85,.6,1))
         for j,line in enumerate(reversed(history)):
             label(x+4,y+52+j*21,line[:48],(1,1,1,1-j*.22))
         if state.get('path'):
@@ -294,6 +480,7 @@ def bridge(on):
 
 regions=('show_region_toolbar','show_region_ui','show_region_header','show_region_tool_header','show_region_hud')
 def leave(c):
+    if job: stop_ai()
     if state.get('mcp'): bridge(False)
     for name,val in state.get('regions',{}).items():
         setattr(c.space_data,name,val)
@@ -329,6 +516,8 @@ class BMOS_OT_focus(bpy.types.Operator):
         state.update(area=area.as_pointer(),regions=old,full=full)
         for r in old: setattr(sp,r,False)
         history.clear()
+        if not ai and settings_file.is_file() and saved()['mode']=='LOCAL':
+            start_ai(saved())
         area.tag_redraw()
         return {'FINISHED'}
 
@@ -338,10 +527,11 @@ def clear_patch(*args):
 
 @persistent
 def loaded(*args):
+    if job: stop_ai()
     state.clear()
     history.clear()
 
-classes=(BMOS_OT_change,BMOS_OT_input,BMOS_OT_click,BMOS_OT_circle,BMOS_OT_focus)
+classes=(BMOS_OT_connect,BMOS_OT_change,BMOS_OT_input,BMOS_OT_click,BMOS_OT_circle,BMOS_OT_focus)
 hooks=((bpy.app.handlers.undo_post,clear_patch),(bpy.app.handlers.redo_post,clear_patch),(bpy.app.handlers.load_post,loaded))
 def register():
     global handle
@@ -360,6 +550,7 @@ def unregister():
     if active(bpy.context): leave(bpy.context)
     if bpy.app.timers.is_registered(poll_bridge): bpy.app.timers.unregister(poll_bridge)
     loaded()
+    ai.clear()
     if handle:
         bpy.types.SpaceView3D.draw_handler_remove(handle,'WINDOW')
         handle=None
